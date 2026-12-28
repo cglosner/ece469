@@ -31,7 +31,6 @@ python3 -m http.server 8000 --directory .
 
 | Where | What | Current value |
 |---|---|---|
-| `index.html` — Logistics card | Instructor email | `INSTRUCTOR@purdue.edu` (guessed — replace with the real one) |
 | `index.html` — Logistics card | Classroom | `BHEE, Room TBA` |
 | `index.html` — Logistics card | Piazza link | Points at `piazza.com/purdue/spring2027/ece469` — **confirm** whether your section shares the course Piazza or needs its own |
 | `index.html` — Instructor section | TAs, office hours | "To be announced" |
@@ -42,7 +41,7 @@ python3 -m http.server 8000 --directory .
 Find them all with:
 
 ```sh
-grep -rn 'TBA\|INSTRUCTOR@\|To be announced' --include='*.html' .
+grep -rn 'TBA\|To be announced' --include='*.html' .
 ```
 
 ### Institutional boilerplate — replace with Purdue's official wording
