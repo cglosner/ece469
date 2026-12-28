@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECE 469 - Operating Systems Engineering | Spring 2027</title>
+<meta name="description" content="ECE 469 Operating Systems Engineering, Spring 2027, MWF section. Purdue University, Elmore Family School of Electrical and Computer Engineering.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <p class="eyebrow"><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue University &middot; Elmore Family School of ECE</a></p>
+    <h1 class="course-title"><a href="index.html">ECE 469 &mdash; Operating Systems Engineering</a></h1>
+    <p class="term">Spring 2027 &middot; MWF Section</p>
+  </div>
+</header>
+
+<nav class="nav"><div class="nav-inner">
+  <a href="index.html" class="active">Home</a>
+  <a href="schedule/">Schedule</a>
+  <a href="labs/">Labs</a>
+  <a href="materials/">Reference Materials</a>
+  <span class="spacer"></span>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">&#9680;</button>
+</div></nav>
+
+<main>
+
+  <section id="logistics">
+    <h2>Logistics</h2>
+    <div class="cards">
+      <div class="card">
+        <p class="k">When</p>
+        <p class="v">MWF 2:30 &ndash; 3:20 PM<small>Monday, Wednesday, Friday</small></p>
+      </div>
+      <div class="card">
+        <p class="k">Where</p>
+        <p class="v">BHEE<small>Room TBA</small></p>
+      </div>
+      <div class="card">
+        <p class="k">Instructor</p>
+        <p class="v">Connor Glosner<small><a href="mailto:INSTRUCTOR@purdue.edu">INSTRUCTOR@purdue.edu</a></small></p>
+      </div>
+      <div class="card">
+        <p class="k">Discussion</p>
+        <p class="v"><a href="https://piazza.com/purdue/spring2027/ece469" target="_blank" rel="noopener">Piazza</a><small>Course Q&amp;A and announcements</small></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="description">
+    <h2>Course Description</h2>
+    <p>In this course you will <strong>build an operating system</strong>. The lab sequence is based on
+      <a href="https://pdos.csail.mit.edu/6.828/2018/jos.git" target="_blank" rel="noopener">JOS</a>, an educational
+      operating system project, and takes you from a bare machine to a working kernel with a shell:</p>
+    <ul>
+      <li><strong>Lab 1</strong> &mdash; booting: the boot loader, entering protected mode, and a minimal kernel monitor.</li>
+      <li><strong>Lab 2</strong> &mdash; memory management: physical page allocation and virtual memory.</li>
+      <li><strong>Lab 3</strong> &mdash; user environments: processes, exceptions, interrupts and system calls.</li>
+      <li><strong>Lab 4</strong> &mdash; preemptive multitasking: multiprocessor support, scheduling, fork and IPC.</li>
+      <li><strong>Lab 5</strong> &mdash; the file system, program spawning, and a user-space shell.</li>
+    </ul>
+    <p>Alongside the labs, lectures cover the concepts that make all of this work: concurrency, locks and other
+      synchronization primitives, and deadlock.</p>
+  </section>
+
+  <section id="textbook">
+    <h2>Textbook</h2>
+    <p>Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau,
+      <em>Operating Systems: Three Easy Pieces</em>.</p>
+    <p>The book is <strong>free online</strong> &mdash;
+      <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener">read it at the authors' site</a>.
+      A printed copy is available if you prefer one, but no purchase is required for this course.</p>
+  </section>
+
+  <section id="grading">
+    <h2>Grading and Evaluation</h2>
+    <p>This course is <strong>implementation heavy</strong>: half of your grade comes from completing the labs.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Component</th><th class="num">Weight</th></tr></thead>
+        <tbody>
+          <tr><td>Lab 1</td><td class="num">2%</td></tr>
+          <tr><td>Lab 2</td><td class="num">5.5%</td></tr>
+          <tr><td>Lab 3</td><td class="num">10%</td></tr>
+          <tr><td>Lab 4</td><td class="num">18%</td></tr>
+          <tr><td>Lab 5</td><td class="num">14.5%</td></tr>
+          <tr><td>Quizzes (10 given, best 5 counted)</td><td class="num">5%</td></tr>
+          <tr class="exam-row"><td>Midterm Exam</td><td class="num">22.5%</td></tr>
+          <tr class="exam-row"><td>Final Exam</td><td class="num">22.5%</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td class="num">100%</td></tr></tfoot>
+      </table>
+    </div>
+    <h3>How the quiz 5% works</h3>
+    <ul>
+      <li><strong>Attempting</strong> a quiz earns 0.5% each, up to a maximum of 2.5%.</li>
+      <li>A <strong>maximum score</strong> on a quiz earns a further 0.5% each, up to a maximum of 2.5%, counting
+        only your five best perfect scores.</li>
+      <li>Ten quizzes are given in total and only your five top-scoring quizzes count, so missing one is not fatal.</li>
+    </ul>
+  </section>
+
+  <section id="grading-policy">
+    <h2>Grading Policy</h2>
+    <p>Any dispute about a grade must be raised <strong>within one week</strong> of the graded work being returned.
+      After that the grade is final.</p>
+    <p>The teaching assistants normally make the final decision on grading. If you believe a TA's reference solution
+      is itself incorrect, bring it to the instructor for clarification.</p>
+  </section>
+
+  <section id="makeup">
+    <h2>Make-Up Exam Policy</h2>
+    <p>Make-up exams are given only in extreme circumstances, and require certification such as a doctor's statement.</p>
+    <p>The following do <strong>not</strong> qualify: travel, work or course load, a failed alarm, or simply missing
+      the exam. If you have a recurring medical condition that may cause you to miss an exam, arrange for a doctor's
+      statement to be on file in advance.</p>
+  </section>
+
+  <section id="prerequisites">
+    <h2>Prerequisites</h2>
+    <ul>
+      <li><strong>ECE 368 (Data Structures) &mdash; required.</strong></li>
+      <li>ECE 437 (Introduction to Digital Computer Design and Prototyping) &mdash; optional, but highly recommended.</li>
+      <li><strong>Proficiency in C is required.</strong> The labs are written in C and x86 assembly, and you will be
+        debugging low-level memory problems from the first week. If your C is rusty, refresh it before the term starts.</li>
+    </ul>
+  </section>
+
+  <section id="objectives">
+    <h2>Learning Objectives</h2>
+    <p>By the end of this course you should understand the basic concepts of operating systems and the techniques used
+      by UNIX-derived systems in particular. The labs are where that understanding is earned: you will have written
+      and debugged the components yourself rather than only read about them.</p>
+    <p>Projects run on networked Linux machines. You are welcome to work on your own machine, but your submission must
+      build and run in the course environment.</p>
+  </section>
+
+  <section id="integrity">
+    <h2>Academic Integrity Policy</h2>
+    <p>This course follows the
+      <a href="https://www.purdue.edu/odos/osrr/honor-pledge/about.html" target="_blank" rel="noopener">Purdue Honor Pledge</a>
+      and the Purdue Student Code of Conduct. The work you submit must be your own. Unauthorized group work counts as
+      academic dishonesty.</p>
+
+    <h3>Exams</h3>
+    <p>You must solve exam problems alone, and you may not seek advance knowledge of exam questions.</p>
+
+    <h3>Programming Assignments</h3>
+    <ul>
+      <li>You may discuss the assignments <strong>in general terms</strong> with your classmates, and you are
+        encouraged to ask the TAs and the instructor.</li>
+      <li>You may <strong>not</strong> consult, copy from, or share anyone else's written work or code.</li>
+      <li>Any outside source you use must be acknowledged in a comment at the top of the affected file.</li>
+      <li>Protect your files from being copied. Automated similarity-detection tools are run on all submissions.</li>
+    </ul>
+
+    <h3>Penalties</h3>
+    <p>A first instance of cheating on an assignment results in a <strong>zero on that assignment</strong> and a
+      referral to the university administration. A second instance results in an <strong>immediate F for the
+      course</strong>. A grade of F is also normally recorded for academic dishonesty.</p>
+
+    <h3>Use of ChatGPT and Other LLMs</h3>
+    <p>Large language models are not recommended for the coding assignments in this course &mdash; the point of the
+      labs is that you build the mental model yourself, and an LLM will happily hand you plausible kernel code that is
+      subtly wrong in ways you are not yet equipped to find.</p>
+    <p>You are <strong>not penalized</strong> for using one. If you do, record the prompt in a comment next to the
+      code it produced:</p>
+    <pre><code>//LLMPROMPT: convert str to an integer.</code></pre>
+    <p>Undisclosed LLM use is handled as any other undisclosed outside source.</p>
+  </section>
+
+  <!-- NOTE TO MAINTAINER: the four statements below are institutional boilerplate.
+       Purdue often requires its OFFICIAL wording verbatim in a syllabus. Replace the
+       text here with the current official statements from
+       https://www.purdue.edu/provost/teachinglearning/syllabus-templates.html
+       before publishing to students. -->
+  <section id="nondiscrimination">
+    <h2>Nondiscrimination Statement</h2>
+    <p>Purdue University is committed to maintaining a community which recognizes and values the inherent worth and
+      dignity of every person; fosters tolerance, sensitivity, understanding, and mutual respect among its members;
+      and encourages each individual to strive to reach their own potential.</p>
+    <p>See Purdue's
+      <a href="https://www.purdue.edu/purdue/ea_eou_statement.php" target="_blank" rel="noopener">nondiscrimination policy statement</a>.</p>
+  </section>
+
+  <section id="disabilities">
+    <h2>Students with Disabilities</h2>
+    <p>If you have a disability that requires special academic accommodation, please speak with me as early in the
+      term as possible so we can discuss the barriers you are encountering. I will treat the conversation as
+      confidential.</p>
+    <p>Accommodations are arranged through the Disability Resource Center:
+      <a href="mailto:drc@purdue.edu">drc@purdue.edu</a> &middot; 765-494-1247 &middot;
+      <a href="https://www.purdue.edu/drc/" target="_blank" rel="noopener">purdue.edu/drc</a>.</p>
+  </section>
+
+  <section id="emergency">
+    <h2>Emergency Preparation</h2>
+    <p>In the event of a major campus emergency, the requirements, deadlines and grading in this course are subject to
+      change. Any changes will be posted on this site, or communicated by email or phone.</p>
+    <p>Check your <code>@purdue.edu</code> email regularly &mdash; it is the official channel for course announcements.</p>
+  </section>
+
+  <section id="mental-health">
+    <h2>Mental Health Statement</h2>
+    <p>This is a demanding course. If you are struggling, you are not alone and the following resources exist for you:</p>
+    <ul>
+      <li><strong>Feeling overwhelmed?</strong> Download the free
+        <a href="https://www.purdue.edu/caps/" target="_blank" rel="noopener">WellTrack</a> app for self-guided tools.</li>
+      <li><strong>Need support or information?</strong> The Office of the Dean of Students offers drop-in hours,
+        Monday&ndash;Friday, 8:00 AM &ndash; 5:00 PM.</li>
+      <li><strong>Need urgent help?</strong> Counseling and Psychological Services (CAPS) &middot; 765-494-6995
+        &middot; available 24 hours a day, 7 days a week.</li>
+      <li><strong>Want one-to-one coaching?</strong>
+        <a href="https://engineering.purdue.edu/ECE/TaskHuman" target="_blank" rel="noopener">TaskHuman</a> is free for
+        College of Engineering students.</li>
+    </ul>
+  </section>
+
+  <section id="staff">
+    <h2>Instructor</h2>
+    <div class="people">
+      <div class="person">
+        <div class="avatar" aria-hidden="true">CG</div>
+        <p class="name">Connor Glosner</p>
+        <p class="role">Instructor</p>
+        <p class="small"><a href="mailto:INSTRUCTOR@purdue.edu">INSTRUCTOR@purdue.edu</a></p>
+      </div>
+    </div>
+    <h3>Teaching Assistants</h3>
+    <div class="callout tbd"><p>To be announced.</p></div>
+    <h3>Office Hours</h3>
+    <div class="callout tbd"><p>To be announced. Office hour and lab etiquette will be posted on Piazza before the
+      first week of labs.</p></div>
+  </section>
+
+</main>
+
+<footer class="site-footer"><div class="footer-inner">
+  <div>
+    <p><strong>ECE 469 &mdash; Operating Systems Engineering</strong></p>
+    <p>Elmore Family School of Electrical and Computer Engineering</p>
+    <p>Purdue University &middot; West Lafayette, IN, USA</p>
+  </div>
+  <div>
+    <p>&copy; <span id="year">2027</span> Connor Glosner</p>
+    <p><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue ECE</a></p>
+  </div>
+</div></footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

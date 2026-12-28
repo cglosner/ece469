@@ -1,0 +1,275 @@
+/* ECE469 Operating Systems Engineering — course site
+   Purdue Boilermaker palette. Plain CSS, no build step. */
+
+:root {
+  --gold:        #CFB991;  /* Boilermaker Gold */
+  --gold-deep:   #8E6F3E;  /* Aged Gold, for text on light */
+  --rush:        #DAAA00;
+  --black:       #000000;
+  --steel:       #555960;
+  --cool-gray:   #6F727B;
+
+  --bg:          #ffffff;
+  --bg-alt:      #f6f6f4;
+  --surface:     #ffffff;
+  --border:      #e2e0da;
+  --text:        #1a1a1a;
+  --text-muted:  #5b5f66;
+  --link:        #7a5c23;
+  --accent:      var(--gold);
+  --shadow:      0 1px 2px rgba(0,0,0,.05), 0 4px 14px rgba(0,0,0,.04);
+  --radius:      10px;
+  --maxw:        940px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:         #15161a;
+    --bg-alt:     #1c1e23;
+    --surface:    #1c1e23;
+    --border:     #2e3138;
+    --text:       #e9e8e4;
+    --text-muted: #a2a6ae;
+    --link:       #e3c892;
+    --shadow:     0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#15161a; --bg-alt:#1c1e23; --surface:#1c1e23; --border:#2e3138;
+  --text:#e9e8e4; --text-muted:#a2a6ae; --link:#e3c892;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+}
+
+*,*::before,*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- header / nav ---------- */
+.topbar {
+  background: var(--black);
+  color: #fff;
+  border-bottom: 4px solid var(--gold);
+}
+.topbar-inner {
+  max-width: var(--maxw); margin: 0 auto; padding: 1.1rem 16px 1rem;
+}
+.eyebrow {
+  font-size: .78rem; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--gold); margin: 0 0 .35rem;
+}
+.eyebrow a { color: var(--gold); }
+.course-title { margin: 0; font-size: 1.45rem; font-weight: 700; letter-spacing: -.01em; }
+.course-title a { color: #fff; }
+.term { margin: .2rem 0 0; color: #c9c9c4; font-size: .95rem; }
+
+.nav {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 20;
+}
+.nav-inner {
+  max-width: var(--maxw); margin: 0 auto; padding: 0 16px;
+  display: flex; align-items: center; gap: .25rem; flex-wrap: wrap;
+}
+.nav a {
+  padding: .8rem .85rem; font-size: .94rem; font-weight: 500;
+  color: var(--text-muted); border-bottom: 3px solid transparent;
+}
+.nav a:hover { color: var(--text); text-decoration: none; }
+.nav a.active { color: var(--text); border-bottom-color: var(--gold); font-weight: 600; }
+.nav .spacer { margin-left: auto; }
+.theme-toggle {
+  background: none; border: 1px solid var(--border); color: var(--text-muted);
+  border-radius: 6px; cursor: pointer; font-size: .95rem; padding: .3rem .55rem;
+}
+.theme-toggle:hover { color: var(--text); }
+
+/* ---------- layout ---------- */
+main { max-width: var(--maxw); margin: 0 auto; padding: 2rem 16px 4rem; }
+section { margin: 0 0 2.4rem; scroll-margin-top: 4.5rem; }
+h2 {
+  font-size: 1.28rem; margin: 0 0 .7rem; padding-bottom: .4rem;
+  border-bottom: 2px solid var(--gold); letter-spacing: -.01em;
+}
+h3 { font-size: 1.03rem; margin: 1.3rem 0 .4rem; }
+p { margin: 0 0 .85rem; }
+ul, ol { margin: 0 0 .9rem; padding-left: 1.25rem; }
+li { margin: .25rem 0; }
+.muted { color: var(--text-muted); }
+.small { font-size: .9rem; }
+
+/* ---------- cards ---------- */
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow);
+}
+.card h3 { margin-top: 0; }
+.card .k {
+  font-size: .74rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text-muted); margin: 0 0 .3rem;
+}
+.card .v { font-size: 1.12rem; font-weight: 600; margin: 0; }
+.card .v small { display: block; font-size: .9rem; font-weight: 400; color: var(--text-muted); margin-top: .15rem; }
+
+.callout {
+  background: var(--bg-alt); border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 6px; padding: .85rem 1rem; margin: 0 0 1.2rem;
+}
+.callout.tbd { border-left-color: var(--rush); }
+.callout p:last-child { margin-bottom: 0; }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; margin: 0 0 1rem; }
+th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--border); }
+thead th {
+  background: var(--bg-alt); font-size: .78rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--text-muted); font-weight: 600;
+  border-bottom: 2px solid var(--gold);
+}
+tbody tr:hover { background: var(--bg-alt); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tfoot td { font-weight: 700; border-top: 2px solid var(--gold); border-bottom: none; }
+.exam-row td { background: color-mix(in srgb, var(--gold) 12%, transparent); }
+
+/* ---------- people ---------- */
+.people { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); }
+.person {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem; text-align: center; box-shadow: var(--shadow);
+}
+.person img, .person .avatar {
+  width: 92px; height: 92px; border-radius: 50%; object-fit: cover;
+  margin: 0 auto .6rem; display: block; border: 3px solid var(--gold);
+  background: var(--bg-alt);
+}
+.person .avatar {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.9rem; font-weight: 700; color: var(--gold-deep);
+}
+.person .name { font-weight: 600; margin: 0 0 .1rem; }
+.person .role { font-size: .85rem; color: var(--text-muted); margin: 0 0 .35rem; }
+
+/* ---------- code ---------- */
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .9em;
+}
+code { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 4px; padding: .1em .35em; }
+pre {
+  background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px;
+  padding: .8rem 1rem; overflow-x: auto;
+}
+pre code { background: none; border: none; padding: 0; }
+
+/* ---------- footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border); background: var(--bg-alt);
+  padding: 1.6rem 16px; margin-top: 2rem;
+}
+.footer-inner {
+  max-width: var(--maxw); margin: 0 auto;
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  font-size: .88rem; color: var(--text-muted);
+}
+.footer-inner p { margin: 0 0 .2rem; }
+
+@media (max-width: 600px) {
+  .course-title { font-size: 1.2rem; }
+  main { padding-top: 1.4rem; }
+  .nav a { padding: .7rem .6rem; font-size: .88rem; }
+}
+
+/* ---------------------------------------------------------------
+   Schedule & lab badges
+   --------------------------------------------------------------- */
+
+/* Small status badge used in the "Due" column and for TBA handouts. */
+.pill {
+  display: inline-block;
+  padding: .15em .55em;
+  margin: .1em .15em .1em 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* A hard deadline: gold, because it is the thing students scan for. */
+.pill.due {
+  border-color: var(--gold-deep);
+  background: rgba(207, 185, 145, .22);
+  color: var(--gold-deep);
+}
+
+/* An exam. Deliberately the loudest badge on the page. */
+.pill.exam {
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--gold);
+}
+
+:root[data-theme="dark"] .pill.due,
+:root:not([data-theme="light"]) .pill.due {
+  color: var(--gold);
+}
+
+:root[data-theme="dark"] .pill.exam,
+:root:not([data-theme="light"]) .pill.exam {
+  border-color: var(--gold);
+}
+
+/* Spring break and other no-class rows: recede rather than announce. */
+.break-row td {
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Struck-through dates (cancelled meetings, e.g. MLK Day). */
+td s {
+  color: var(--text-muted);
+  text-decoration-thickness: 1px;
+}
+
+/* Weight shown beside a lab heading, e.g. "Lab 4 — ... 18%". */
+.weight {
+  display: inline-block;
+  margin-left: .5rem;
+  padding: .1em .5em;
+  border: 1px solid var(--gold-deep);
+  border-radius: 999px;
+  background: rgba(207, 185, 145, .18);
+  color: var(--gold-deep);
+  font-size: .72em;
+  font-weight: 700;
+  vertical-align: middle;
+  letter-spacing: .02em;
+}
+
+:root[data-theme="dark"] .weight,
+:root:not([data-theme="light"]) .weight {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* A card that should span the full grid row (single featured item). */
+.card.wide {
+  grid-column: 1 / -1;
+}

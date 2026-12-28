@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reference Materials | ECE 469 - Spring 2027</title>
+<meta name="description" content="Textbook, x86 manuals, JOS and QEMU references, debugging guides and C resources for ECE 469.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <p class="eyebrow"><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue University &middot; Elmore Family School of ECE</a></p>
+    <h1 class="course-title"><a href="../index.html">ECE 469 &mdash; Operating Systems Engineering</a></h1>
+    <p class="term">Spring 2027 &middot; MWF Section</p>
+  </div>
+</header>
+
+<nav class="nav"><div class="nav-inner">
+  <a href="../index.html">Home</a>
+  <a href="../schedule/">Schedule</a>
+  <a href="../labs/">Labs</a>
+  <a href="index.html" class="active">Reference Materials</a>
+  <span class="spacer"></span>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">&#9680;</button>
+</div></nav>
+
+<main>
+
+  <section>
+    <h2>Reference Materials</h2>
+    <p>Everything linked here is free. Nothing here is required reading beyond the textbook chapters listed in the
+      <a href="../schedule/">schedule</a> &mdash; but when a lab stops making sense, the answer is almost always in
+      one of these.</p>
+  </section>
+
+  <section>
+    <h2>Textbook</h2>
+    <div class="cards">
+      <div class="card wide">
+        <p class="k">Required</p>
+        <p class="v"><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener">Operating Systems: Three Easy Pieces</a></p>
+        <p class="small">Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau. Free online, chapter by chapter, as
+          PDFs. The three pieces are virtualization, concurrency and persistence &mdash; which is also the shape of
+          this course.</p>
+      </div>
+    </div>
+    <h3>Also worth owning</h3>
+    <ul>
+      <li><a href="https://pdos.csail.mit.edu/6.828/2018/xv6/book-rev11.pdf" target="_blank" rel="noopener">xv6: a simple, Unix-like teaching operating system</a>
+        &mdash; Cox, Kaashoek and Morris. A complete commentary on a small real kernel. Closely related to JOS and
+        often the fastest way to see how a piece is supposed to fit together.</li>
+      <li><a href="https://www.cs.princeton.edu/~bwk/cbook.html" target="_blank" rel="noopener">The C Programming Language</a>
+        &mdash; Kernighan and Ritchie. Still the shortest path to the C you need here.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>JOS and the Lab Environment</h2>
+    <ul>
+      <li><a href="https://pdos.csail.mit.edu/6.828/2018/jos.git" target="_blank" rel="noopener">The JOS source repository</a>
+        &mdash; the code base the labs are built on.</li>
+      <li><a href="https://pdos.csail.mit.edu/6.828/2018/" target="_blank" rel="noopener">MIT 6.828, Operating System Engineering</a>
+        &mdash; the course JOS comes from. Its lab write-ups and reading questions are an excellent second
+        explanation when ours does not land. Note that <strong>our labs, deadlines and grading are our own</strong>;
+        use theirs for understanding, not for requirements, and never for solutions.</li>
+      <li><a href="https://www.qemu.org/docs/master/system/target-i386.html" target="_blank" rel="noopener">QEMU x86 system emulation</a>
+        &mdash; the manual for the machine your kernel will run on.</li>
+      <li><a href="https://www.gnu.org/software/make/manual/make.html" target="_blank" rel="noopener">GNU Make manual</a>
+        &mdash; worth twenty minutes before Lab 1, not after the build breaks.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Debugging</h2>
+    <div class="callout">
+      <p>If you remember one thing from this page: <strong>learn the debugger before you need it.</strong> Students
+        who are fluent in GDB finish Lab 4. Students who debug with <code>cprintf</code> alone generally do not.</p>
+    </div>
+    <ul>
+      <li><a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/" target="_blank" rel="noopener">GDB user manual</a>
+        &mdash; in particular the sections on remote debugging, examining memory (<code>x/</code>), and
+        <code>layout asm</code>.</li>
+      <li><a href="https://pdos.csail.mit.edu/6.828/2018/labguide.html" target="_blank" rel="noopener">Lab tools guide</a>
+        &mdash; attaching GDB to QEMU, the useful QEMU monitor commands (<code>info mem</code>,
+        <code>info pg</code>, <code>info registers</code>), and reading a triple fault.</li>
+      <li><a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/Reverse-Execution.html" target="_blank" rel="noopener">Reverse execution in GDB</a>
+        &mdash; stepping <em>backwards</em> from the crash. Occasionally the only practical way to find a fault whose
+        cause is thousands of instructions earlier.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>x86 Architecture</h2>
+    <ul>
+      <li><a href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html" target="_blank" rel="noopener">Intel 64 and IA-32 Architectures Software Developer's Manuals</a>
+        &mdash; the authority. You will not read it cover to cover; you will look things up in Volume 3, chapters 3
+        (protected-mode memory management), 4 (paging) and 6 (interrupt and exception handling).</li>
+      <li><a href="https://pdos.csail.mit.edu/6.828/2018/readings/i386/toc.htm" target="_blank" rel="noopener">Intel 80386 Programmer's Reference Manual</a>
+        &mdash; much shorter, and covers exactly the 32-bit machine JOS targets. Start here, not with the modern SDM.</li>
+      <li><a href="https://pdos.csail.mit.edu/6.828/2018/readings/pcasm-book.pdf" target="_blank" rel="noopener">PC Assembly Language</a>
+        &mdash; Paul Carter. A gentle introduction if x86 assembly is new to you.</li>
+      <li><a href="https://sourceware.org/binutils/docs/as/" target="_blank" rel="noopener">GNU assembler (<code>as</code>) manual</a>
+        &mdash; JOS uses AT&amp;T syntax, so <code>movl %eax, %ebx</code> moves <em>left to right</em>. This trips up
+        everyone who learned Intel syntax first.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Formats and Tools</h2>
+    <ul>
+      <li><a href="https://refspecs.linuxfoundation.org/elf/elf.pdf" target="_blank" rel="noopener">ELF specification</a>
+        &mdash; needed in Lab 1, when your boot loader has to parse a kernel binary by hand.</li>
+      <li><a href="https://sourceware.org/binutils/docs/ld/Scripts.html" target="_blank" rel="noopener">GNU linker scripts</a>
+        &mdash; how the kernel ends up at the address it expects to be at.</li>
+      <li><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Pro Git</a>
+        &mdash; free, and the branching chapter alone is worth the time when a lab breaks and you need last week back.</li>
+      <li><a href="https://en.cppreference.com/w/c" target="_blank" rel="noopener">C reference</a>
+        &mdash; for when you need to be certain what the standard actually promises about an integer conversion.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Course Slides and Handouts</h2>
+    <div class="callout tbd">
+      <p>Lecture slides are posted here after each lecture, and lab handouts as each lab is released.
+        Announcements go to Piazza and to your <code>@purdue.edu</code> email.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer"><div class="footer-inner">
+  <div>
+    <p><strong>ECE 469 &mdash; Operating Systems Engineering</strong></p>
+    <p>Elmore Family School of Electrical and Computer Engineering</p>
+    <p>Purdue University &middot; West Lafayette, IN, USA</p>
+  </div>
+  <div>
+    <p>&copy; <span id="year">2027</span> Connor Glosner</p>
+    <p><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue ECE</a></p>
+  </div>
+</div></footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labs | ECE 469 - Spring 2027</title>
+<meta name="description" content="The five JOS-based labs for ECE 469: boot loader, memory management, user environments, preemptive multitasking, and the file system and shell.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <p class="eyebrow"><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue University &middot; Elmore Family School of ECE</a></p>
+    <h1 class="course-title"><a href="../index.html">ECE 469 &mdash; Operating Systems Engineering</a></h1>
+    <p class="term">Spring 2027 &middot; MWF Section</p>
+  </div>
+</header>
+
+<nav class="nav"><div class="nav-inner">
+  <a href="../index.html">Home</a>
+  <a href="../schedule/">Schedule</a>
+  <a href="index.html" class="active">Labs</a>
+  <a href="../materials/">Reference Materials</a>
+  <span class="spacer"></span>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">&#9680;</button>
+</div></nav>
+
+<main>
+
+  <section>
+    <h2>Labs</h2>
+    <p>The labs are the course. Over five assignments you will take
+      <a href="https://pdos.csail.mit.edu/6.828/2018/jos.git" target="_blank" rel="noopener">JOS</a> from a machine
+      that does nothing to a kernel that boots, manages memory, runs user processes on multiple CPUs, and mounts a
+      file system you can drive from a shell.</p>
+    <p>They are worth <strong>50% of your grade</strong> and they get harder fast &mdash; Lab 4 alone is worth nine
+      times Lab 1. Start each one the day it is released.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Lab</th><th>Topic</th><th class="num">Weight</th><th>Handout</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Booting a PC</td><td class="num">2%</td><td><span class="pill">TBA</span></td></tr>
+          <tr><td>2</td><td>Memory management</td><td class="num">5.5%</td><td><span class="pill">TBA</span></td></tr>
+          <tr><td>3</td><td>User environments</td><td class="num">10%</td><td><span class="pill">TBA</span></td></tr>
+          <tr><td>4</td><td>Preemptive multitasking</td><td class="num">18%</td><td><span class="pill">TBA</span></td></tr>
+          <tr><td>5</td><td>File system, spawn and shell</td><td class="num">14.5%</td><td><span class="pill">TBA</span></td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="2">Total</td><td class="num">50%</td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <p class="small">Handout links and exact due dates are posted here and on Piazza as each lab is released.
+      Due dates are listed in the <a href="../schedule/">schedule</a>.</p>
+  </section>
+
+  <section>
+    <h2>Lab 1 &mdash; Booting a PC <span class="weight">2%</span></h2>
+    <p>Get familiar with x86 assembly, the QEMU emulator, and the PC boot process.</p>
+    <ul>
+      <li>Part 1: the PC at power-on, the BIOS, and how to drive the emulator and GDB together.</li>
+      <li>Part 2: the boot loader &mdash; the first 512 bytes, the switch from real mode to 32-bit protected mode,
+        and loading an ELF kernel off the disk.</li>
+      <li>Part 3: the kernel &mdash; a minimal <code>printf</code>, the stack, and a kernel monitor with a backtrace
+        command.</li>
+    </ul>
+    <p class="small">This lab is small on purpose. Its real job is to make sure your toolchain works and that you can
+      read a stack frame in GDB &mdash; both of which you will need for every lab after it.</p>
+  </section>
+
+  <section>
+    <h2>Lab 2 &mdash; Memory Management <span class="weight">5.5%</span></h2>
+    <p>Write the kernel's memory manager.</p>
+    <ul>
+      <li>Part 1: physical page management &mdash; a free page list, and an allocator the rest of the kernel builds on.</li>
+      <li>Part 2: virtual memory &mdash; page directories, page tables, mapping and unmapping, and reference counting.</li>
+      <li>Part 3: the kernel address space &mdash; permissions, and the mapping layout JOS expects.</li>
+    </ul>
+    <p class="small">Every bug after this point will look like a memory bug, so it pays to be exact here.</p>
+  </section>
+
+  <section>
+    <h2>Lab 3 &mdash; User Environments <span class="weight">10%</span></h2>
+    <p>Run user code, safely.</p>
+    <ul>
+      <li>Part 1: environments &mdash; allocating one, loading an ELF binary into it, and entering user mode.</li>
+      <li>Part 2: exceptions and interrupts &mdash; the IDT, the trap frame, and dispatching to a handler.</li>
+      <li>Part 3: system calls &mdash; the user/kernel boundary, argument checking, and page faults raised by user code.</li>
+    </ul>
+    <p class="small">The first lab where a mistake is a security hole rather than a crash. Validate every pointer a
+      user process hands you.</p>
+  </section>
+
+  <section>
+    <h2>Lab 4 &mdash; Preemptive Multitasking <span class="weight">18%</span></h2>
+    <p>The largest lab in the course, and the one most likely to be submitted at 11:58 PM.</p>
+    <ul>
+      <li>Part 1: multiprocessor support &mdash; booting the other CPUs, per-CPU state, and the big kernel lock.</li>
+      <li>Part 2: round-robin scheduling and a <code>fork</code> that copies an address space.</li>
+      <li>Part 3: copy-on-write fork, user-level page fault handling, and inter-process communication.</li>
+    </ul>
+    <p class="small">Concurrency bugs do not reproduce on demand. Build a habit of reasoning about the invariant a
+      lock protects, rather than adding locks until the symptom goes away.</p>
+  </section>
+
+  <section>
+    <h2>Lab 5 &mdash; File System, Spawn and Shell <span class="weight">14.5%</span></h2>
+    <p>Give the kernel persistence and a user interface.</p>
+    <ul>
+      <li>Part 1: the file system &mdash; the block cache, the block bitmap, and reading and writing files.</li>
+      <li>Part 2: the file system as a server process, reached over IPC.</li>
+      <li>Part 3: <code>spawn</code>, file descriptors, pipes, and a working shell.</li>
+    </ul>
+    <p class="small">At the end of this lab you can type a command into an operating system you wrote. That is the
+      point of the course.</p>
+  </section>
+
+  <section>
+    <h2>Environment</h2>
+    <p>The labs are developed and graded on the <strong>networked Linux machines</strong> provided for the course.
+      You are welcome to work on your own machine, but <strong>your submission must build and run in the course
+      environment</strong> &mdash; "it worked on my laptop" is not a grading category.</p>
+    <p>You will be working with:</p>
+    <ul>
+      <li><strong>QEMU</strong> &mdash; the emulator your kernel runs in, with its built-in GDB stub.</li>
+      <li><strong>GCC and GNU Make</strong> &mdash; a 32-bit x86 target, so expect <code>-m32</code> and a linker script.</li>
+      <li><strong>GDB</strong> &mdash; remote-attached to QEMU. Learn <code>si</code>, <code>x/</code>,
+        <code>info registers</code> and breakpoints on physical addresses early; you will live in them.</li>
+      <li><strong>Git</strong> &mdash; the labs build on one another, so commit often. A lab that was working last
+        week is worth being able to get back to.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>A note on debugging.</strong> A kernel cannot print its way out of every problem &mdash; sometimes
+        the bug is in the code that makes printing work. Getting comfortable in GDB is not optional in this course,
+        and a half hour spent on the debugging tutorials in the
+        <a href="../materials/">reference materials</a> will save you days.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Submission and Grading</h2>
+    <ul>
+      <li>Each lab is graded by an automated grader plus review by the teaching assistants.</li>
+      <li>Your code must compile in the course environment. <strong>Code that does not build scores zero</strong>, so
+        submit early and submit often; the last submission before the deadline is the one graded.</li>
+      <li>Grading disputes must be raised <strong>within one week</strong> &mdash; see the
+        <a href="../index.html#grading-policy">grading policy</a>.</li>
+      <li>The TAs normally make the final call on grading. If you believe a reference solution is wrong, bring it to
+        the instructor.</li>
+    </ul>
+    <h3>Late policy</h3>
+    <div class="callout tbd"><p>To be announced before Lab 1 is released, and posted here and on Piazza.</p></div>
+    <h3>Collaboration</h3>
+    <p>You may discuss the labs <strong>in general terms</strong> with your classmates and ask the TAs and the
+      instructor anything. You may <strong>not</strong> look at, copy, or share code. Any outside source must be
+      acknowledged in a comment at the top of the file it affected, and if you use an LLM, record the prompt next to
+      the code it produced. Similarity-detection tools are run on every submission. Read the full
+      <a href="../index.html#integrity">academic integrity policy</a> &mdash; the penalties are severe and they are
+      applied.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer"><div class="footer-inner">
+  <div>
+    <p><strong>ECE 469 &mdash; Operating Systems Engineering</strong></p>
+    <p>Elmore Family School of Electrical and Computer Engineering</p>
+    <p>Purdue University &middot; West Lafayette, IN, USA</p>
+  </div>
+  <div>
+    <p>&copy; <span id="year">2027</span> Connor Glosner</p>
+    <p><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue ECE</a></p>
+  </div>
+</div></footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
