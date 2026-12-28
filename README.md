@@ -85,6 +85,60 @@ Purdue boilerplate, and are modelled on the other ECE 469 section's published po
 match what you actually intend to enforce, especially the LLM policy, since you are the one who will
 have to apply it.
 
+## The uploaded course archive — do NOT publish it
+
+`ECE469-OSE-*.zip` (746 MB) holds the real course material. It is **gitignored** and must stay that way.
+It was extracted to `/home/gl055/ece469-source/` (outside this repo) and audited file by file. It is an
+**ABET accreditation packet**, and those retain samples of graded student work as evidence.
+
+### Never publish — 51 files
+
+| Files | Why |
+|---|---|
+| `ABET/Quizzes/{good,average,bad}quizNattempt.pdf` (30) | Graded quiz attempts. **Each student's full name is in the PDF `/Title` metadata** — it shows in the browser tab and in search-engine snippets, so redacting the visible page is not enough. |
+| `ABET/Midterm/{Good,Average,Bad}MidtermAttempt.pdf` (3) | Graded midterms, named students. |
+| `ABET/Final/{Good,Average,Bad}FinalAttempt.pdf` (3) | Graded finals, named students. |
+| `ABET/ECE469_Labs/{good,average,poor}-labN-handin.tar.gz` (15) | Student submissions. `poor-lab5-handin.tar.gz` has a personal POSIX username on every member. Also a complete working solution to all five labs. |
+| `ABET/Quizzes/quiz1–10.pdf` (10) | Live quiz instruments, still carrying the Brightspace org-unit/quiz IDs. Reused semester to semester. |
+| `ABET/Midterm/Midterm.pdf`, `ABET/Final/Final.pdf` (2) | **Answer keys embedded** — printed from an instructor preview with grading feedback on. |
+| `ABET/{Midterm,Final} Exam.docx` (2) | Exam question banks. |
+| `MidtermPractice/Midterm Notes.docx` (1) | Instructor exam-blueprint notes. |
+
+The first 51 are student education records — publishing them is a FERPA problem, not untidiness.
+
+### Needs a decision before any of it is published
+
+- **`OSU_Lecturers/` (84 files) is not our material.** It is Oregon State CS444/544, authored by a named
+  external faculty member whose `oregonstate.edu` address is embedded in `W1L1.pptx`. Teaching from a
+  colleague's slides is normal; rehosting 84 of their files on a search-indexed site is redistribution.
+  Needs written permission. (~24 are `-bak` duplicates that should not be published regardless.)
+- **`Lectures/Videos/*.mp4`** — two full class recordings **with live audio** from a 240-student section.
+  If any student is audible the recording is itself an education record. Nobody has reviewed the audio.
+- **Practice exams with worked solutions** — `FinalPractice/*-sol.docx`, `MidtermPractice/jos{1,2}.pdf`.
+  Were they ever handed out, and do any questions still appear on the current exams?
+- `Lectures/Auxillary/*` — three decks of unknown origin, one created by "setupguy".
+
+### Safe to publish, if you want to
+
+`Lectures/*.pptx` (30, the as-taught set), `New ECE469 Slides/*.pptx` (25), `ABET/ECE469_Labs/lab1–5.pdf`,
+`ABET/{Syllabus,CourseOutline}.pdf`, the `memorylayout` demo, `MidtermPractice/mid[1-3]_share.docx`, and
+the Lab Etiquette document. **Publish the lab handouts, not their directory** — the 15 student hand-ins
+sit beside them.
+
+### Note on the slide sets
+
+`New ECE469 Slides/` was built **2026-12-09 to 2026-12-26** and looks like work in progress: 23 numbered
+lectures on a shared template, substantially expanded (RAID 92 slides vs 16). But it does **not** cover the
+whole course — *Importance of Secure Code*, *OS Designs*, *Midterm Review* and *Final Exam Review* are
+missing, Demand Paging has moved before the midterm, and a new *Containers and Docker* lecture takes the
+end-of-term slot. `Lectures/` is the only complete set. The schedule page still needs rebuilding against
+whichever ordering is actually taught.
+
+### Percentages
+
+The grading weights on the site are **this semester's**, which differ from the Spring 2025 syllabus in the
+archive (that one has labs at 70%, exams at 12.5% each). Do not "correct" the site from `ABET/Syllabus.pdf`.
+
 ## Publishing to GitHub Pages
 
 ```sh

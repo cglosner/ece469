@@ -1,2 +1,12 @@
 .DS_Store
 *.swp
+
+# Uploaded course-content archives - far over GitHub's 100 MB file limit,
+# and the source material is not meant to be served from the public site.
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+_source/

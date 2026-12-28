@@ -41,17 +41,38 @@
       <table>
         <thead><tr><th>Lab</th><th>Topic</th><th class="num">Weight</th><th>Handout</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Booting a PC</td><td class="num">2%</td><td><span class="pill">TBA</span></td></tr>
-          <tr><td>2</td><td>Memory management</td><td class="num">5.5%</td><td><span class="pill">TBA</span></td></tr>
-          <tr><td>3</td><td>User environments</td><td class="num">10%</td><td><span class="pill">TBA</span></td></tr>
-          <tr><td>4</td><td>Preemptive multitasking</td><td class="num">18%</td><td><span class="pill">TBA</span></td></tr>
-          <tr><td>5</td><td>File system, spawn and shell</td><td class="num">14.5%</td><td><span class="pill">TBA</span></td></tr>
+          <tr class="break-row"><td>0</td><td>Setup &mdash; toolchain, VS Code debugging, C self-check</td>
+            <td class="num">ungraded</td><td><span class="pill">TBA</span></td></tr>
+          <tr><td>1</td><td>Booting a PC <small>&mdash; 12 exercises</small></td><td class="num">2%</td><td><span class="pill">TBA</span></td></tr>
+          <tr><td>2</td><td>Memory management <small>&mdash; 5 exercises</small></td><td class="num">5.5%</td><td><span class="pill">TBA</span></td></tr>
+          <tr><td>3</td><td>User environments <small>&mdash; 10 exercises</small></td><td class="num">10%</td><td><span class="pill">TBA</span></td></tr>
+          <tr><td>4</td><td>Preemptive multitasking <small>&mdash; 15 exercises</small></td><td class="num">18%</td><td><span class="pill">TBA</span></td></tr>
+          <tr><td>5</td><td>File system, spawn and shell <small>&mdash; 10 exercises</small></td><td class="num">14.5%</td><td><span class="pill">TBA</span></td></tr>
         </tbody>
         <tfoot><tr><td colspan="2">Total</td><td class="num">50%</td><td></td></tr></tfoot>
       </table>
     </div>
     <p class="small">Handout links and exact due dates are posted here and on Piazza as each lab is released.
       Due dates are listed in the <a href="../schedule/">schedule</a>.</p>
+
+    <div class="callout">
+      <p><strong>Each lab builds on the one before it.</strong> You cannot start Lab 3 from a broken Lab 2 &mdash;
+        completing a lab is effectively required before the next one is workable, but marks are awarded only for
+        what you hand in by its own deadline. Falling one lab behind compounds.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Lab 0 &mdash; Setup <span class="weight">ungraded</span></h2>
+    <p>Before Lab 1 opens there are three short setup tasks. None of them carry marks and all of them will cost you
+      a week if you skip them:</p>
+    <ul>
+      <li><strong>Lab 0 &mdash; Setup.</strong> Get the JOS tree, the 32-bit toolchain and QEMU building and running.</li>
+      <li><strong>VS Code debugging setup.</strong> Attach a debugger to the kernel running under QEMU, so that when
+        Lab 1 asks you to single-step the BIOS you are not also fighting your editor.</li>
+      <li><strong>C background self-check.</strong> A short diagnostic on the C you are assumed to already have.
+        It is not graded; it is there so you find out in week one rather than week six.</li>
+    </ul>
   </section>
 
   <section>
@@ -66,6 +87,9 @@
     </ul>
     <p class="small">This lab is small on purpose. Its real job is to make sure your toolchain works and that you can
       read a stack frame in GDB &mdash; both of which you will need for every lab after it.</p>
+    <p class="small"><strong>You edit:</strong> <code>lib/printfmt.c</code>, <code>kern/kdebug.c</code>,
+      <code>kern/monitor.c</code>. <strong>Extra credit:</strong> one challenge &mdash; colour output in the
+      console, demonstrated by a <code>show</code> monitor command.</p>
   </section>
 
   <section>
@@ -77,6 +101,9 @@
       <li>Part 3: the kernel address space &mdash; permissions, and the mapping layout JOS expects.</li>
     </ul>
     <p class="small">Every bug after this point will look like a memory bug, so it pays to be exact here.</p>
+    <p class="small"><strong>You edit:</strong> <code>kern/pmap.c</code>, plus written answers in
+      <code>answers-lab2.txt</code>. <strong>Extra credit:</strong> one challenge &mdash; monitor commands
+      to dump and manipulate page mappings.</p>
   </section>
 
   <section>
@@ -89,11 +116,14 @@
     </ul>
     <p class="small">The first lab where a mistake is a security hole rather than a crash. Validate every pointer a
       user process hands you.</p>
+    <p class="small"><strong>You edit:</strong> <code>kern/env.c</code>, <code>kern/trapentry.S</code>,
+      <code>kern/trap.c</code>, <code>kern/syscall.c</code>, <code>kern/pmap.c</code>, <code>lib/libmain.c</code>,
+      plus <code>answers-lab3.txt</code>. <strong>Extra credit:</strong> two challenges.</p>
   </section>
 
   <section>
     <h2>Lab 4 &mdash; Preemptive Multitasking <span class="weight">18%</span></h2>
-    <p>The largest lab in the course, and the one most likely to be submitted at 11:58 PM.</p>
+    <p>The largest lab in the course at fifteen exercises, and the one most likely to be submitted at 11:58 PM.</p>
     <ul>
       <li>Part 1: multiprocessor support &mdash; booting the other CPUs, per-CPU state, and the big kernel lock.</li>
       <li>Part 2: round-robin scheduling and a <code>fork</code> that copies an address space.</li>
@@ -101,6 +131,11 @@
     </ul>
     <p class="small">Concurrency bugs do not reproduce on demand. Build a habit of reasoning about the invariant a
       lock protects, rather than adding locks until the symptom goes away.</p>
+    <p class="small"><strong>You edit:</strong> <code>kern/init.c</code>, <code>kern/sched.c</code>,
+      <code>kern/trap.c</code>, <code>kern/trapentry.S</code>, <code>kern/syscall.c</code>, <code>kern/env.c</code>,
+      <code>kern/pmap.c</code>, <code>lib/pfentry.S</code>, <code>lib/pgfault.c</code>, <code>lib/fork.c</code>,
+      <code>lib/ipc.c</code>. <strong>Note:</strong> this lab's six challenge problems carry
+      <strong>no extra credit</strong> &mdash; they are there for interest only.</p>
   </section>
 
   <section>
@@ -113,6 +148,10 @@
     </ul>
     <p class="small">At the end of this lab you can type a command into an operating system you wrote. That is the
       point of the course.</p>
+    <p class="small"><strong>You edit:</strong> <code>fs/bc.c</code>, <code>fs/fs.c</code>, <code>fs/serv.c</code>,
+      <code>lib/file.c</code>, <code>lib/fork.c</code>, <code>lib/spawn.c</code>, <code>kern/syscall.c</code>,
+      <code>kern/trap.c</code>, <code>kern/env.c</code>, <code>user/sh.c</code>. <strong>Extra credit:</strong> of
+      six challenges only the first carries credit &mdash; interrupt-driven IDE disk access.</p>
   </section>
 
   <section>

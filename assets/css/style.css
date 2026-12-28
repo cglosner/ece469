@@ -417,6 +417,14 @@ tbody tr.exam-row td {
 }
 tbody tr.exam-row:hover td { background: color-mix(in srgb, var(--gold) 22%, transparent); }
 
+/* Subtotal rows: a rule above, no fill - they summarise, they do not compete. */
+tbody tr.subtotal-row td {
+  border-top: 2px solid var(--border);
+  background: none;
+  color: var(--text);
+}
+tbody tr.subtotal-row:hover td { background: var(--bg-alt); }
+
 /* No-class rows recede. */
 tbody tr.break-row td {
   background: var(--bg-alt);
