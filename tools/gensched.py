@@ -1,0 +1,166 @@
+# -*- coding: utf-8 -*-
+from datetime import date, timedelta
+import io, json
+
+LECTURES = [
+ (1,'Introduction',66,'Intro','OSTEP 1&ndash;2'),
+ (2,'Booting',43,'Virt','&mdash;'),
+ (3,'Memory I',69,'Virt','OSTEP 13&ndash;14'),
+ (4,'Memory II',73,'Virt','OSTEP 15&ndash;16'),
+ (5,'Memory III',66,'Virt','OSTEP 17&ndash;18'),
+ (6,'Virtual Memory in Action',74,'Virt','OSTEP 19&ndash;20'),
+ (7,'Demand Paging and Page Replacement',80,'Virt','OSTEP 21&ndash;23'),
+ (8,'Processes',40,'Virt','OSTEP 3&ndash;5'),
+ (9,'Interrupts',42,'Virt','OSTEP 6'),
+ (10,'System Calls and Page Faults',31,'Virt','OSTEP 6'),
+ (11,'More System Calls and Page Faults',35,'Virt','&mdash;'),
+ (12,'Multiprocessing and Scheduling',65,'Virt','OSTEP 7&ndash;8'),
+ (13,'More Scheduling and IPC',103,'Virt','OSTEP 9&ndash;10'),
+ (14,'Multithreading and Synchronization',44,'Conc','OSTEP 26&ndash;27'),
+ (15,'Locks and Semaphores',79,'Conc','OSTEP 28&ndash;31'),
+ (16,'Condition Variables and Deadlocks',86,'Conc','OSTEP 30, 32'),
+ (17,'Storage Devices',58,'Pers','OSTEP 36&ndash;37'),
+ (18,'File System Abstractions',88,'Pers','OSTEP 39&ndash;40'),
+ (19,'Linux File Systems',69,'Pers','OSTEP 40&ndash;41'),
+ (20,'File System Reliability',88,'Pers','OSTEP 42'),
+ (21,'RAID',92,'Pers','OSTEP 38'),
+ (22,'Network File System',82,'Pers','OSTEP 48&ndash;49'),
+ (23,'Containers and Docker',103,'Beyond','&mdash;'),
+]
+
+# ---- calendar ----
+MLK=date(2027,1,18); BRK=(date(2027,3,15),date(2027,3,20))
+slots=[]; d=date(2027,1,11)
+while d<=date(2027,5,1):
+    if d.weekday() in (0,2,4):
+        off = (d==MLK) or (BRK[0]<=d<=BRK[1])
+        slots.append((d,off))
+    d+=timedelta(days=1)
+teach=[d for d,off in slots if not off]
+
+MIDREV=date(2027,3,10); MIDTERM=date(2027,3,12); FINREV=date(2027,4,30)
+reserved={MIDREV,MIDTERM,FINREV}
+lecture_slots=[d for d in teach if d not in reserved]
+N=len(lecture_slots)
+
+# ---- two pools, so no lecture is split across the midterm ----
+pre_slots =[d for d in lecture_slots if d < MIDTERM]
+post_slots=[d for d in lecture_slots if d > MIDTERM]
+
+def apportion(lecs, n):
+    tot=sum(l[2] for l in lecs)
+    quota=[l[2]*n/tot for l in lecs]
+    a=[max(1,int(q)) for q in quota]
+    while sum(a)>n:
+        i=max((i for i in range(len(a)) if a[i]>1), key=lambda i: a[i]-quota[i], default=None)
+        if i is None: break
+        a[i]-=1
+    while sum(a)<n:
+        i=max(range(len(a)), key=lambda i: quota[i]-a[i]); a[i]+=1
+    return a
+
+# pick the cut lecture whose cumulative slide share best matches the session split
+best=None
+for k in range(1,len(LECTURES)):
+    cum=sum(l[2] for l in LECTURES[:k])
+    err=abs(cum/sum(l[2] for l in LECTURES) - len(pre_slots)/N)
+    if k<=len(pre_slots) and (len(LECTURES)-k)<=len(post_slots):
+        if best is None or err<best[1]: best=(k,err)
+CUT=best[0]
+
+pre, post = LECTURES[:CUT], LECTURES[CUT:]
+alloc = apportion(pre, len(pre_slots)) + apportion(post, len(post_slots))
+
+plan=[]; k=0
+for (num,title,ns,unit,read),a in zip(LECTURES,alloc):
+    slotset = pre_slots if num<=CUT else post_slots
+    base = 0 if num<=CUT else len(pre_slots)
+    for part in range(a):
+        plan.append({'date':lecture_slots[k],'num':num,'title':title,'unit':unit,
+                     'read':read if part==0 else '&mdash;','part':part+1,'of':a,'slides':ns})
+        k+=1
+assert k==N, (k,N)
+
+bydate={p['date']:p for p in plan}
+mid_cut=max(p['num'] for p in plan if p['date']<MIDTERM)
+
+# ---- labs & quizzes ----
+events={}
+def add(dt,txt):  events.setdefault(dt,[]).append(txt)
+add(date(2027,1,11),'<span class="pill">Lab 0 out</span>')
+add(date(2027,1,15),'<span class="pill due">Lab 0 due</span>')
+add(date(2027,1,13),'<span class="pill">Lab 1 out</span>')
+add(date(2027,1,22),'<span class="pill due">Lab 1 due</span>')
+add(date(2027,1,25),'<span class="pill">Lab 2 out</span>')
+add(date(2027,2,12),'<span class="pill due">Lab 2 due</span>')
+add(date(2027,2,15),'<span class="pill">Lab 3 out</span>')
+add(date(2027,3,5),'<span class="pill due">Lab 3 due</span>')
+add(date(2027,3,8),'<span class="pill">Lab 4 out</span>')
+add(date(2027,4,2),'<span class="pill due">Lab 4 due</span>')
+add(date(2027,4,5),'<span class="pill">Lab 5 out</span>')
+add(date(2027,4,30),'<span class="pill due">Lab 5 due</span>')
+for i,qd in enumerate([date(2027,1,22),date(2027,1,29),date(2027,2,5),date(2027,2,12),
+                       date(2027,2,19),date(2027,2,26),date(2027,3,5),date(2027,3,26),
+                       date(2027,4,2),date(2027,4,9)],1):
+    add(qd,'<span class="pill">Quiz %d</span>'%i)
+
+UNITS=[('Intro','Part&nbsp;I &mdash; Getting Oriented'),
+       ('Virt','Part&nbsp;II &mdash; Virtualization'),
+       ('Conc','Part&nbsp;III &mdash; Concurrency'),
+       ('Pers','Part&nbsp;IV &mdash; Persistence'),
+       ('Beyond','Part&nbsp;V &mdash; Beyond the Classical Kernel')]
+
+def fmt(dt): return dt.strftime('%a %b %-d')
+
+rows_by_unit={u:[] for u,_ in UNITS}
+special=[]
+for dt,off in slots:
+    if off:
+        lbl='Martin Luther King Jr. Day &mdash; university closed' if dt==MLK else 'Spring break &mdash; no class'
+        special.append((dt,'break',lbl)); continue
+    if dt==MIDREV:  special.append((dt,'review','Midterm review')); continue
+    if dt==MIDTERM: special.append((dt,'exam','<strong>Midterm exam</strong>')); continue
+    if dt==FINREV:  special.append((dt,'review','Final exam review')); continue
+
+out=[]
+for key,label in UNITS:
+    ps=[p for p in plan if p['unit']==key]
+    if not ps: continue
+    lo,hi=ps[0]['date'],ps[-1]['date']
+    if key==UNITS[-1][0]: hi=slots[-1][0]
+    out.append('  <section>')
+    out.append('    <h3>%s</h3>'%label)
+    lec = ('Lecture %d'%ps[0]['num']) if ps[0]['num']==ps[-1]['num'] else ('Lectures %d&ndash;%d'%(ps[0]['num'],ps[-1]['num']))
+    out.append('    <p class="small">%s &ndash; %s &middot; %d session%s &middot; %s</p>'%(
+        fmt(lo),fmt(hi),len(ps),'' if len(ps)==1 else 's',lec))
+    out.append('    <div class="table-wrap">')
+    out.append('      <table>')
+    out.append('        <thead><tr><th>Date</th><th>Lecture</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead>')
+    out.append('        <tbody>')
+    cur=lo
+    while cur<=hi:
+        sp=[s for s in special if s[0]==cur]
+        if sp:
+            dt,kind,lbl=sp[0]
+            cls=' class="break-row"' if kind=='break' else (' class="exam-row"' if kind=='exam' else '')
+            due=' '.join(events.get(dt,[])) or '&mdash;'
+            out.append('          <tr%s><td>%s</td><td>&mdash;</td><td colspan="2">%s</td><td>%s</td></tr>'%(cls,fmt(dt),lbl,due))
+        elif cur in bydate:
+            p=bydate[cur]
+            cont=' <span class="pill">cont.</span>' if p['part']>1 else ''
+            of=' <small>(%d of %d)</small>'%(p['part'],p['of']) if p['of']>1 else ''
+            due=' '.join(events.get(cur,[])) or '&mdash;'
+            out.append('          <tr><td>%s</td><td class="num">%d</td><td>%s%s%s</td><td>%s</td><td>%s</td></tr>'%(
+                fmt(cur),p['num'],p['title'],of,cont,p['read'],due))
+        cur+=timedelta(days=1)
+    out.append('        </tbody>')
+    out.append('      </table>')
+    out.append('    </div>')
+    out.append('  </section>')
+    out.append('')
+
+io.open('sched_rows.html','w',encoding='utf-8').write('\n'.join(out))
+print('  lecture slots: %d   allocated: %d'%(N,sum(alloc)))
+print('  midterm covers through Lecture %d'%mid_cut)
+for (num,title,ns,u,r),a in zip(LECTURES,alloc):
+    print('   L%-2d %-38s %3d slides -> %d session%s'%(num,title[:38],ns,a,'' if a==1 else 's'))

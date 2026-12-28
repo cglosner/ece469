@@ -32,158 +32,148 @@
   <section>
     <h2>Schedule</h2>
     <p>Lectures meet <strong>Monday, Wednesday and Friday, 2:30 &ndash; 3:20 PM</strong> in BHEE (room TBA).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Term milestone</th><th>Date</th></tr></thead>
+        <tbody>
+          <tr><td>Classes begin</td><td>Monday, January 11, 2027</td></tr>
+          <tr class="break-row"><td>Martin Luther King Jr. Day &mdash; university closed</td><td>Monday, January 18, 2027</td></tr>
+          <tr class="exam-row"><td><strong>Midterm exam</strong> &mdash; in class</td><td>Friday, March 12, 2027</td></tr>
+          <tr class="break-row"><td>Spring break &mdash; no class</td><td>March 15&ndash;20, 2027</td></tr>
+          <tr><td>Classes end</td><td>Saturday, May 1, 2027</td></tr>
+          <tr class="exam-row"><td><strong>Final exam</strong> &mdash; date and time set by the Registrar</td><td>May 3&ndash;8, 2027</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>That gives <strong>44 class sessions</strong> for <strong>23 lectures</strong>, a midterm review, the midterm
+      itself and a final review. Most lectures run across two sessions; the longest run to three. Where a lecture
+      continues into the next session the table says so.</p>
+
+    <div class="callout">
+      <p><strong>What the midterm covers.</strong> Everything through <strong>Lecture 15 &mdash; Locks and
+        Semaphores</strong>, which is the last lecture before the exam. No lecture is split across the midterm.</p>
+    </div>
+
     <div class="callout tbd">
-      <p><strong>Dates are provisional.</strong> The week dates below assume a term beginning Monday,
-        January 11, 2027 and must be checked against the
-        <a href="https://www.purdue.edu/registrar/calendars/" target="_blank" rel="noopener">official Purdue academic
-        calendar</a> before the term starts. Readings and topics may shift by a lecture as we go; lab deadlines will
-        not move earlier.</p>
+      <p><strong>Topics may shift by a session; dates will not.</strong> Term dates come from the
+        <a href="https://www.purdue.edu/registrar/calendars/academic/" target="_blank" rel="noopener">official Purdue
+        academic calendar</a> (published February 9, 2026), which notes that dates are subject to change. Lab
+        deadlines will never move <em>earlier</em> than shown.</p>
     </div>
-    <p class="small">Readings are chapter numbers in <em>Operating Systems: Three Easy Pieces</em> (OSTEP).</p>
+
+    <p class="small">Readings are chapters in <em>Operating Systems: Three Easy Pieces</em>
+      (<a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener">OSTEP</a>), free online.
+      Lab releases and deadlines are repeated on the <a href="../labs/">labs page</a>.</p>
   </section>
 
   <section>
-    <h3>Part I &mdash; Virtualization</h3>
+    <h3>Part&nbsp;I &mdash; Getting Oriented</h3>
+    <p class="small">Mon Jan 11 &ndash; Wed Jan 13 &middot; 2 sessions &middot; Lecture 1</p>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr><th>Wk</th><th>Dates</th><th>Topics</th><th>Reading</th><th>Due</th></tr>
-        </thead>
+        <thead><tr><th>Date</th><th>Lecture</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead>
         <tbody>
-          <tr>
-            <td>1</td><td>Jan 11 &middot; 13 &middot; 15</td>
-            <td>Course overview and ground rules. What an operating system is and what problem it solves.
-              The x86 machine: registers, memory, I/O.</td>
-            <td>OSTEP 1&ndash;2</td><td><span class="pill">Lab 1 out</span></td>
-          </tr>
-          <tr>
-            <td>2</td><td><s>Jan 18</s> &middot; 20 &middot; 22</td>
-            <td><em>No class Monday &mdash; Martin Luther King Jr. Day.</em> Booting: the BIOS, the boot loader,
-              real mode to protected mode, ELF loading, the kernel monitor.</td>
-            <td>&mdash;</td><td><span class="pill">Quiz 1</span></td>
-          </tr>
-          <tr>
-            <td>3</td><td>Jan 25 &middot; 27 &middot; 29</td>
-            <td>Processes: the abstraction, the process API, <code>fork</code> / <code>exec</code> / <code>wait</code>.</td>
-            <td>OSTEP 3&ndash;5</td><td><span class="pill due">Lab 1 due</span> <span class="pill">Lab 2 out</span></td>
-          </tr>
-          <tr>
-            <td>4</td><td>Feb 1 &middot; 3 &middot; 5</td>
-            <td>Limited direct execution. Mode switching, system calls, traps and the trap table.</td>
-            <td>OSTEP 6</td><td><span class="pill">Quiz 2</span></td>
-          </tr>
-          <tr>
-            <td>5</td><td>Feb 8 &middot; 10 &middot; 12</td>
-            <td>Address spaces. Memory API, address translation, segmentation, free-space management.</td>
-            <td>OSTEP 13&ndash;17</td><td><span class="pill">Quiz 3</span></td>
-          </tr>
-          <tr>
-            <td>6</td><td>Feb 15 &middot; 17 &middot; 19</td>
-            <td>Paging: page tables, TLBs, and smaller tables (multi-level and inverted).</td>
-            <td>OSTEP 18&ndash;20</td><td><span class="pill due">Lab 2 due</span> <span class="pill">Lab 3 out</span></td>
-          </tr>
-          <tr>
-            <td>7</td><td>Feb 22 &middot; 24 &middot; 26</td>
-            <td>Swapping and page replacement policies. Midterm review.</td>
-            <td>OSTEP 21&ndash;23</td><td><span class="pill">Quiz 4</span></td>
-          </tr>
-          <tr class="exam-row">
-            <td>8</td><td>Mar 1 &middot; 3 &middot; 5</td>
-            <td><strong>Midterm exam.</strong> User environments: creating and running a process, exceptions and
-              interrupts, page faults in user space.</td>
-            <td>&mdash;</td><td><span class="pill exam">Midterm</span></td>
-          </tr>
-          <tr>
-            <td>9</td><td>Mar 8 &middot; 10 &middot; 12</td>
-            <td>Protection and privilege. The system call path end to end, and user-level fault handling.</td>
-            <td>&mdash;</td><td><span class="pill">Quiz 5</span></td>
-          </tr>
-          <tr class="break-row">
-            <td>&mdash;</td><td>Mar 15 &ndash; 19</td>
-            <td colspan="3"><em>Spring break &mdash; no class, no office hours.</em></td>
-          </tr>
+          <tr><td>Mon Jan 11</td><td class="num">1</td><td>Introduction <small>(1 of 2)</small></td><td>OSTEP 1&ndash;2</td><td><span class="pill">Lab 0 out</span></td></tr>
+          <tr><td>Wed Jan 13</td><td class="num">1</td><td>Introduction <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td><span class="pill">Lab 1 out</span></td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section>
-    <h3>Part II &mdash; Concurrency</h3>
+    <h3>Part&nbsp;II &mdash; Virtualization</h3>
+    <p class="small">Fri Jan 15 &ndash; Mon Mar 1 &middot; 19 sessions &middot; Lectures 2&ndash;13</p>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr><th>Wk</th><th>Dates</th><th>Topics</th><th>Reading</th><th>Due</th></tr>
-        </thead>
+        <thead><tr><th>Date</th><th>Lecture</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead>
         <tbody>
-          <tr>
-            <td>10</td><td>Mar 22 &middot; 24 &middot; 26</td>
-            <td>Threads and the concurrency problem. The thread API. Locks: building them, and what the hardware gives you.</td>
-            <td>OSTEP 26&ndash;28</td><td><span class="pill due">Lab 3 due</span> <span class="pill">Lab 4 out</span></td>
-          </tr>
-          <tr>
-            <td>11</td><td>Mar 29 &middot; 31 &middot; Apr 2</td>
-            <td>Lock-based concurrent data structures. Condition variables. Semaphores.</td>
-            <td>OSTEP 29&ndash;31</td><td><span class="pill">Quiz 6</span></td>
-          </tr>
-          <tr>
-            <td>12</td><td>Apr 5 &middot; 7 &middot; 9</td>
-            <td>Concurrency bugs and <strong>deadlock</strong>: the four conditions, prevention, avoidance, detection.</td>
-            <td>OSTEP 32</td><td><span class="pill">Quiz 7</span></td>
-          </tr>
-          <tr>
-            <td>13</td><td>Apr 12 &middot; 14 &middot; 16</td>
-            <td>Scheduling: FIFO, SJF, round robin, MLFQ, lottery, and multiprocessor scheduling.
-              Preemptive multitasking, <code>fork</code>, and inter-process communication.</td>
-            <td>OSTEP 7&ndash;10</td><td><span class="pill due">Lab 4 due</span> <span class="pill">Lab 5 out</span></td>
-          </tr>
+          <tr><td>Fri Jan 15</td><td class="num">2</td><td>Booting</td><td>&mdash;</td><td><span class="pill due">Lab 0 due</span></td></tr>
+          <tr class="break-row"><td>Mon Jan 18</td><td>&mdash;</td><td colspan="2">Martin Luther King Jr. Day &mdash; university closed</td><td>&mdash;</td></tr>
+          <tr><td>Wed Jan 20</td><td class="num">3</td><td>Memory I <small>(1 of 2)</small></td><td>OSTEP 13&ndash;14</td><td>&mdash;</td></tr>
+          <tr><td>Fri Jan 22</td><td class="num">3</td><td>Memory I <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td><span class="pill due">Lab 1 due</span> <span class="pill">Quiz 1</span></td></tr>
+          <tr><td>Mon Jan 25</td><td class="num">4</td><td>Memory II <small>(1 of 2)</small></td><td>OSTEP 15&ndash;16</td><td><span class="pill">Lab 2 out</span></td></tr>
+          <tr><td>Wed Jan 27</td><td class="num">4</td><td>Memory II <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Fri Jan 29</td><td class="num">5</td><td>Memory III <small>(1 of 2)</small></td><td>OSTEP 17&ndash;18</td><td><span class="pill">Quiz 2</span></td></tr>
+          <tr><td>Mon Feb 1</td><td class="num">5</td><td>Memory III <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Wed Feb 3</td><td class="num">6</td><td>Virtual Memory in Action <small>(1 of 2)</small></td><td>OSTEP 19&ndash;20</td><td>&mdash;</td></tr>
+          <tr><td>Fri Feb 5</td><td class="num">6</td><td>Virtual Memory in Action <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td><span class="pill">Quiz 3</span></td></tr>
+          <tr><td>Mon Feb 8</td><td class="num">7</td><td>Demand Paging and Page Replacement <small>(1 of 2)</small></td><td>OSTEP 21&ndash;23</td><td>&mdash;</td></tr>
+          <tr><td>Wed Feb 10</td><td class="num">7</td><td>Demand Paging and Page Replacement <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Fri Feb 12</td><td class="num">8</td><td>Processes</td><td>OSTEP 3&ndash;5</td><td><span class="pill due">Lab 2 due</span> <span class="pill">Quiz 4</span></td></tr>
+          <tr><td>Mon Feb 15</td><td class="num">9</td><td>Interrupts</td><td>OSTEP 6</td><td><span class="pill">Lab 3 out</span></td></tr>
+          <tr><td>Wed Feb 17</td><td class="num">10</td><td>System Calls and Page Faults</td><td>OSTEP 6</td><td>&mdash;</td></tr>
+          <tr><td>Fri Feb 19</td><td class="num">11</td><td>More System Calls and Page Faults</td><td>&mdash;</td><td><span class="pill">Quiz 5</span></td></tr>
+          <tr><td>Mon Feb 22</td><td class="num">12</td><td>Multiprocessing and Scheduling</td><td>OSTEP 7&ndash;8</td><td>&mdash;</td></tr>
+          <tr><td>Wed Feb 24</td><td class="num">13</td><td>More Scheduling and IPC <small>(1 of 3)</small></td><td>OSTEP 9&ndash;10</td><td>&mdash;</td></tr>
+          <tr><td>Fri Feb 26</td><td class="num">13</td><td>More Scheduling and IPC <small>(2 of 3)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td><span class="pill">Quiz 6</span></td></tr>
+          <tr><td>Mon Mar 1</td><td class="num">13</td><td>More Scheduling and IPC <small>(3 of 3)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td>&mdash;</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section>
-    <h3>Part III &mdash; Persistence</h3>
+    <h3>Part&nbsp;III &mdash; Concurrency</h3>
+    <p class="small">Wed Mar 3 &ndash; Wed Mar 24 &middot; 5 sessions &middot; Lectures 14&ndash;16</p>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr><th>Wk</th><th>Dates</th><th>Topics</th><th>Reading</th><th>Due</th></tr>
-        </thead>
+        <thead><tr><th>Date</th><th>Lecture</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead>
         <tbody>
-          <tr>
-            <td>14</td><td>Apr 19 &middot; 21 &middot; 23</td>
-            <td>I/O devices and device drivers. Hard disks, RAID, and the cost of a seek.</td>
-            <td>OSTEP 36&ndash;38</td><td><span class="pill">Quiz 8</span></td>
-          </tr>
-          <tr>
-            <td>15</td><td>Apr 26 &middot; 28 &middot; 30</td>
-            <td>Files and directories. File system implementation, the Fast File System, crash consistency and
-              journaling. Spawning programs and the user-space shell. Final review.</td>
-            <td>OSTEP 39&ndash;42</td>
-            <td><span class="pill due">Lab 5 due</span> <span class="pill">Quiz 9&ndash;10</span></td>
-          </tr>
-          <tr class="exam-row">
-            <td>&mdash;</td><td>Finals week</td>
-            <td colspan="2"><strong>Final exam.</strong> Date, time and room are set by the Registrar &mdash; do not
-              book travel until the final exam schedule is published.</td>
-            <td><span class="pill exam">Final</span></td>
-          </tr>
+          <tr><td>Wed Mar 3</td><td class="num">14</td><td>Multithreading and Synchronization</td><td>OSTEP 26&ndash;27</td><td>&mdash;</td></tr>
+          <tr><td>Fri Mar 5</td><td class="num">15</td><td>Locks and Semaphores <small>(1 of 2)</small></td><td>OSTEP 28&ndash;31</td><td><span class="pill due">Lab 3 due</span> <span class="pill">Quiz 7</span></td></tr>
+          <tr><td>Mon Mar 8</td><td class="num">15</td><td>Locks and Semaphores <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td><span class="pill">Lab 4 out</span></td></tr>
+          <tr><td>Wed Mar 10</td><td>&mdash;</td><td colspan="2">Midterm review</td><td>&mdash;</td></tr>
+          <tr class="exam-row"><td>Fri Mar 12</td><td>&mdash;</td><td colspan="2"><strong>Midterm exam</strong></td><td>&mdash;</td></tr>
+          <tr class="break-row"><td>Mon Mar 15</td><td>&mdash;</td><td colspan="2">Spring break &mdash; no class</td><td>&mdash;</td></tr>
+          <tr class="break-row"><td>Wed Mar 17</td><td>&mdash;</td><td colspan="2">Spring break &mdash; no class</td><td>&mdash;</td></tr>
+          <tr class="break-row"><td>Fri Mar 19</td><td>&mdash;</td><td colspan="2">Spring break &mdash; no class</td><td>&mdash;</td></tr>
+          <tr><td>Mon Mar 22</td><td class="num">16</td><td>Condition Variables and Deadlocks <small>(1 of 2)</small></td><td>OSTEP 30, 32</td><td>&mdash;</td></tr>
+          <tr><td>Wed Mar 24</td><td class="num">16</td><td>Condition Variables and Deadlocks <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td>&mdash;</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section>
-    <h3>Exams at a glance</h3>
-    <ul>
-      <li><strong>Midterm &mdash; 22.5%.</strong> Week 8, during the regular lecture slot. Covers virtualization:
-        booting, processes, limited direct execution, address spaces and paging.</li>
-      <li><strong>Final &mdash; 22.5%.</strong> Finals week, scheduled by the Registrar. Cumulative, weighted toward
-        concurrency and persistence.</li>
-      <li><strong>Quizzes &mdash; 5% total.</strong> Ten short quizzes; only your five best count. See the
-        <a href="../index.html#grading">grading breakdown</a> for exactly how the 5% is earned.</li>
-    </ul>
-    <p>Make-up exams require certification &mdash; read the
-      <a href="../index.html#makeup">make-up exam policy</a> before you ask.</p>
+    <h3>Part&nbsp;IV &mdash; Persistence</h3>
+    <p class="small">Fri Mar 26 &ndash; Wed Apr 21 &middot; 12 sessions &middot; Lectures 17&ndash;22</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Lecture</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead>
+        <tbody>
+          <tr><td>Fri Mar 26</td><td class="num">17</td><td>Storage Devices <small>(1 of 2)</small></td><td>OSTEP 36&ndash;37</td><td><span class="pill">Quiz 8</span></td></tr>
+          <tr><td>Mon Mar 29</td><td class="num">17</td><td>Storage Devices <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Wed Mar 31</td><td class="num">18</td><td>File System Abstractions <small>(1 of 2)</small></td><td>OSTEP 39&ndash;40</td><td>&mdash;</td></tr>
+          <tr><td>Fri Apr 2</td><td class="num">18</td><td>File System Abstractions <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td><span class="pill due">Lab 4 due</span> <span class="pill">Quiz 9</span></td></tr>
+          <tr><td>Mon Apr 5</td><td class="num">19</td><td>Linux File Systems <small>(1 of 2)</small></td><td>OSTEP 40&ndash;41</td><td><span class="pill">Lab 5 out</span></td></tr>
+          <tr><td>Wed Apr 7</td><td class="num">19</td><td>Linux File Systems <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Fri Apr 9</td><td class="num">20</td><td>File System Reliability <small>(1 of 2)</small></td><td>OSTEP 42</td><td><span class="pill">Quiz 10</span></td></tr>
+          <tr><td>Mon Apr 12</td><td class="num">20</td><td>File System Reliability <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Wed Apr 14</td><td class="num">21</td><td>RAID <small>(1 of 2)</small></td><td>OSTEP 38</td><td>&mdash;</td></tr>
+          <tr><td>Fri Apr 16</td><td class="num">21</td><td>RAID <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Mon Apr 19</td><td class="num">22</td><td>Network File System <small>(1 of 2)</small></td><td>OSTEP 48&ndash;49</td><td>&mdash;</td></tr>
+          <tr><td>Wed Apr 21</td><td class="num">22</td><td>Network File System <small>(2 of 2)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>Part&nbsp;V &mdash; Beyond the Classical Kernel</h3>
+    <p class="small">Fri Apr 23 &ndash; Fri Apr 30 &middot; 3 sessions &middot; Lecture 23</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Lecture</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead>
+        <tbody>
+          <tr><td>Fri Apr 23</td><td class="num">23</td><td>Containers and Docker <small>(1 of 3)</small></td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Mon Apr 26</td><td class="num">23</td><td>Containers and Docker <small>(2 of 3)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Wed Apr 28</td><td class="num">23</td><td>Containers and Docker <small>(3 of 3)</small> <span class="pill">cont.</span></td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Fri Apr 30</td><td>&mdash;</td><td colspan="2">Final exam review</td><td><span class="pill due">Lab 5 due</span></td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
 </main>

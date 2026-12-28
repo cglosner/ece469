@@ -125,14 +125,30 @@ The first 51 are student education records — publishing them is a FERPA proble
 the Lab Etiquette document. **Publish the lab handouts, not their directory** — the 15 student hand-ins
 sit beside them.
 
-### Note on the slide sets
+### Note on the slide sets — the schedule follows `New ECE469 Slides/`
 
-`New ECE469 Slides/` was built **2026-12-09 to 2026-12-26** and looks like work in progress: 23 numbered
-lectures on a shared template, substantially expanded (RAID 92 slides vs 16). But it does **not** cover the
-whole course — *Importance of Secure Code*, *OS Designs*, *Midterm Review* and *Final Exam Review* are
-missing, Demand Paging has moved before the midterm, and a new *Containers and Docker* lecture takes the
-end-of-term slot. `Lectures/` is the only complete set. The schedule page still needs rebuilding against
-whichever ordering is actually taught.
+The schedule page is built from **`New ECE469 Slides/`** (23 numbered lectures, created 2026-12-09 to
+2026-12-26). That set reorders the course relative to the as-taught `Lectures/` folder: Demand Paging moves
+*before* the midterm, and a new *Containers and Docker* lecture takes the end-of-term slot where *OS Designs*
+used to sit.
+
+**Two lectures in the old set have no counterpart in the new one** and are therefore not on the schedule:
+
+| Dropped | Was | Note |
+|---|---|---|
+| *Importance of Secure Code* | mid-term, after More System Calls | No replacement in the new set. Decide whether to port it from `Lectures/` or drop it. |
+| *OS Designs* | end of term | Effectively superseded by *Containers and Docker*. |
+
+*Midterm Review* and *Final Exam Review* are scheduled as sessions but **have no deck in the new set** —
+they exist only in `Lectures/`. Either port those two or build them fresh.
+
+#### How the session allocation was derived
+
+Sessions are apportioned by **slide count** (1,576 slides over 41 lecture sessions ≈ 38 slides/session),
+using largest-remainder apportionment over two separate pools — before and after the midterm — so that
+**no lecture is split across the exam**. Regenerate with
+`tools/gensched.py`.
+Change `LECTURES` or the lab/quiz dates there and re-run rather than hand-editing 48 table rows.
 
 ### Percentages
 
