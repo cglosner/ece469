@@ -1,6 +1,6 @@
 # ECE 469 — Operating Systems Engineering (Spring 2027, MWF section)
 
-Static course site for the MWF 2:30–3:20 PM section of ECE 469 at Purdue.
+Static course site for the MWF 2:30–3:20 PM section of ECE 469, AMP 011, at Purdue University in Indianapolis.
 No build step, no dependencies, no framework — plain HTML + one CSS file + 30 lines of JS.
 
 **Live URL (once published):** https://cglosner.github.io/ece469/
@@ -31,18 +31,134 @@ python3 -m http.server 8000 --directory .
 
 | Where | What | Current value |
 |---|---|---|
-| `index.html` — Logistics card | Classroom | `BHEE, Room TBA` |
-| `index.html` — Logistics card | Piazza link | Points at `piazza.com/purdue/spring2027/ece469` — **confirm** whether your section shares the course Piazza or needs its own |
 | `index.html` — Instructor section | TAs, office hours | "To be announced" |
-| `schedule/index.html` | All dates | Assume a **Mon Jan 11, 2027** term start — verify against the [official Purdue academic calendar](https://www.purdue.edu/registrar/calendars/) |
-| `labs/index.html` | Late policy | "To be announced" |
-| `labs/index.html` | Lab handout links | All five say "TBA" |
+| `labs/index.html` | Late policy | "To be announced" — but see the note below; the other section publishes one |
+| `labs/index.html` | Lab handout links | All six say "TBA" |
+| `materials/index.html` | Slides and handouts | Deliberately empty. Nothing is published yet. |
+
+### Resolved — do not re-open these
+
+| Item | Status |
+|---|---|
+| Classroom | **AMP 011, Purdue University in Indianapolis**, given by the instructor of record 2026-12-28. Read the caveat in the next section before trusting it. |
+| Piazza link | **Confirmed correct and confirmed to exist.** See "The Piazza link" below. |
+| Term dates | **Verified, and verified as governing Indianapolis.** See "The academic calendar" below. |
 
 Find them all with:
 
 ```sh
 grep -rn 'TBA\|To be announced' --include='*.html' .
 ```
+
+### The campus — Purdue University in Indianapolis
+
+This section meets in Indianapolis, not West Lafayette. Purdue's Brand Studio editorial style governs
+how to write it:
+
+- **First reference:** "Purdue University in Indianapolis"
+- **After that:** "Purdue Indianapolis"
+- **Never** "Purdue Indy" (explicitly barred from formal communications), never "IUPUI", never a
+  hyphenated "Purdue University-Indianapolis"
+- Use the word **campus**, never "location"
+
+What did *not* need to change: ECE degrees in Indianapolis are taught by the **Elmore Family School of
+Electrical and Computer Engineering**, the same school named in the header and footer, so that branding
+is correct on both campuses.
+
+### ⚠️ The classroom — verify "AMP 011" against the official room assignment
+
+The room came from the instructor of record and is published as given. But it does not survive an
+independent check, and whoever maintains this page should know why before a student walks to the wrong
+building.
+
+On Purdue's **own** Indianapolis campus map (`indycampusmap.pdf`, artwork dated 2024-08-06), the
+building index reads:
+
+> AMP — the AMP at 16 Tech — A4
+
+That is a **food hall, marketplace and event venue** at 1220 Waterway Blvd, in the 16 Tech Innovation
+District, northwest of the Michigan St. academic core — not an instructional building. AMP appears in
+**none** of these four inventories:
+
+| Inventory | What it returns for Indianapolis |
+|---|---|
+| Registrar classroom database | `LD 010`, `LE 100`, `LE 101`, `LE 102` — and nothing else |
+| Purdue reservable Indianapolis spaces | ET, SL, STT, SCPI codes; no AMP |
+| IU statewide building list | no AMP record, no 16 Tech record |
+| IU Indianapolis Campus Facility Services | 52 two-letter codes; no AMP |
+
+Purdue also publishes **no Building Emergency Plan for AMP** — `/operations/emergency-preparedness/amp/`
+404s, while `/scpi/`, `/etpi/` and `/slpi/` all return 200. So the site cannot state an evacuation
+assembly point or severe-weather shelter for this room.
+
+**None of that is proof the room is wrong.** Those inventories are demonstrably incomplete for
+Indianapolis: the Registrar database publishes only rooms that have seating charts (four, campus-wide),
+and Purdue's brand-new Academic Success Building is missing from all four as well. The campus map is
+roughly 2.5 years old relative to a Spring 2027 assignment. The engineering instructional buildings are
+**ET, SL, LD and EL**, if the code turns out to have been a slip.
+
+Read the building and room straight off the official assignment in the Schedule of Classes and confirm.
+
+### The Piazza link — confirmed, shared with the other section
+
+`https://piazza.com/purdue/spring2027/ece469` is **byte-identical** to the href published by the other
+section at <https://purs3lab.github.io/ee469/>, so linking it joins that Piazza rather than creating a
+parallel one. Deliberate: one Piazza for the whole course.
+
+It is also confirmed to **actually exist**, which an HTTP 200 does *not* establish (Piazza returns 200
+for fabricated class slugs). Piazza's own embedded school directory on any `purdue` page carries the
+record:
+
+```json
+{"cn": "ECE 469", "n": "ECE 469: Operating Systems Engineering",
+ "terms": {"Spring 2027": {"short_number": "ece469", "id": "mxv6c7n549n3f4",
+                           "prof": "Aravind Machiry", "cnt": 4, "auto_join": "no-profs"}}}
+```
+
+Four members — a freshly created staff shell, not yet opened to students. The internal class ID for
+Spring 2027 is `mxv6c7n549n3f4`.
+
+Two notes. Purdue-in-Indianapolis classes live on the **`purdue`** Piazza school, not `iupui` (the
+`purdue` directory contains Indianapolis-labelled entries such as `ECE 27000 - INDY`), so this URL is
+right for an Indianapolis section. And the other section's site still carries a **stale** second Piazza
+link, `piazza.com/class/mk8ep5tv6w3ec/post/6`, which is the Spring 2026 network — do not copy it.
+
+### The academic calendar — verified, and it governs Indianapolis
+
+Purdue publishes **one** academic calendar for all campuses. Verbatim from the registrar:
+
+> This academic calendar is the official guide for West Lafayette, Indianapolis and Purdue Polytechnic
+> Statewide locations
+
+So the move to Indianapolis costs the schedule **nothing**. All five dates were confirmed against the
+2026-27 calendar (published Feb. 9, 2026 — current, neither archived nor projected):
+
+| | |
+|---|---|
+| Spring term classes begin | Mon Jan 11, 2027 |
+| Martin Luther King Jr. Day — *university closed* | Mon Jan 18 |
+| Spring break | Mar 15–20 |
+| Spring term classes end | Sat May 1 |
+| Final exams | May 3–8 |
+
+MLK Day is the only no-class day besides spring break; there is no spring reading day. Independently
+corroborated for this campus by a Purdue Operations post of 2026-12-07: *"the spring 2027 semester
+beginning Monday, Jan. 11."*
+
+**A hazard worth a sentence on the schedule page:** a student taking both IU and Purdue courses on the
+shared Indianapolis campus faces two different calendars. IU Indianapolis's Spring 2027 break runs
+Sun Mar 14 – Sat Mar 20 and its finals run Apr 30 – May 7, against Purdue's Mar 15–20 and May 3–8.
+The same three MWF meetings are lost either way, so the schedule grid is unaffected — but finals week
+is not the place to discover the difference.
+
+### Worth adopting from the other section
+
+Published on <https://purs3lab.github.io/ee469/>, currently "To be announced" here:
+
+- **Lab late policy:** 2 free late days, each extending a deadline 24 hours; after both are used, 10%
+  per additional late day.
+- That section's TAs are also unassigned for Spring 2027, so there is nothing to copy there yet.
+- Its meeting pattern for comparison: TTh 9:00–10:15 AM, BHEE 129, West Lafayette.
 
 ### Institutional statements — now Purdue's official wording
 
