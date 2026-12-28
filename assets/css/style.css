@@ -654,3 +654,66 @@ pre code { padding: 0; border: 0; background: none; font-size: 1em; }
 :root[data-theme="dark"] .jump a:hover,
 :root:not([data-theme="light"]) .jump a:hover { color: var(--gold); }
 @media print { .jump { display: none; } }
+
+/* -------------------------------------------------------------------
+   Policy quotations — Purdue's official statements, reproduced verbatim.
+   Visually set apart so it is obvious which words are the University's
+   and which are the instructor's.
+   ------------------------------------------------------------------- */
+blockquote.policy {
+  margin: 1rem 0 1.1rem;
+  padding: .95rem 1.15rem .8rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold-deep);
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  box-shadow: var(--shadow-sm);
+}
+blockquote.policy > p {
+  margin: 0 0 .7rem;
+  font-size: .96em;
+  color: var(--text-muted);
+}
+blockquote.policy > p:last-child { margin-bottom: 0; }
+blockquote.policy code {
+  font-size: .92em;
+}
+
+/* Attribution line */
+blockquote.policy .src {
+  margin-top: .15rem;
+  padding-top: .55rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: .8em;
+  font-weight: 600;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  color: var(--cool-gray);
+}
+blockquote.policy .src a { color: inherit; }
+blockquote.policy .src a:hover { color: var(--link-hover); }
+
+/* The Honor Pledge reads as a pledge, not as fine print */
+blockquote.policy.pledge > p {
+  font-size: 1.02em;
+  font-style: italic;
+  color: var(--text);
+}
+
+:root[data-theme="dark"] blockquote.policy,
+:root:not([data-theme="light"]) blockquote.policy { border-left-color: var(--gold); }
+:root[data-theme="dark"] blockquote.policy .src,
+:root:not([data-theme="light"]) blockquote.policy .src { color: var(--text-muted); }
+
+@media print {
+  blockquote.policy {
+    background: none;
+    box-shadow: none;
+    border: 0;
+    border-left: 2px solid #999;
+    padding: .2rem 0 .2rem .7rem;
+    break-inside: avoid;
+  }
+  blockquote.policy > p { color: #000; font-size: .9em; }
+  blockquote.policy .src { border-top: 0; padding-top: .2rem; }
+}

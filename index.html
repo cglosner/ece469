@@ -42,7 +42,7 @@
       <li><a href="#objectives">Learning Objectives</a></li>
       <li><a href="#integrity">Academic Integrity</a></li>
       <li><a href="#nondiscrimination">Nondiscrimination</a></li>
-      <li><a href="#disabilities">Disabilities</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
       <li><a href="#emergency">Emergency</a></li>
       <li><a href="#mental-health">Mental Health</a></li>
       <li><a href="#staff">Instructor</a></li>
@@ -161,10 +161,35 @@
 
   <section id="integrity">
     <h2>Academic Integrity Policy</h2>
-    <p>This course follows the
-      <a href="https://www.purdue.edu/odos/osrr/honor-pledge/about.html" target="_blank" rel="noopener">Purdue Honor Pledge</a>
-      and the Purdue Student Code of Conduct. The work you submit must be your own. Unauthorized group work counts as
-      academic dishonesty.</p>
+    <!-- OFFICIAL WORDING. Purdue's centrally published Academic Integrity sample language, from the Office of
+         Innovative Learning, "Purdue Simple Syllabus template tips & examples" (retrieved 2026-12-28):
+         https://www.purdue.edu/innovativelearning/purdue-simple-syllabus-template-tips-examples/
+         Reproduced verbatim with ONE deliberate change: Purdue's template still prints the reporting number
+         765-494-8778, which no current Purdue page publishes. OSRR's own Academic Integrity page publishes
+         765-494-1250, so that number is used here rather than sending students to a dead line. -->
+    <blockquote class="policy">
+      <p>Incidents of academic misconduct in this course will be addressed by the course instructor and referred to the
+        Office of Student Rights and Responsibilities (OSRR) for review at the university level. Any violation of course
+        policies as it relates to academic integrity will result minimally in a failing or zero grade for that
+        assignment, and at the instructor&rsquo;s discretion may result in a failing grade for the course. In addition,
+        all incidents of academic misconduct will be forwarded to OSRR where university penalties, including removal
+        from the university, may be considered.</p>
+      <p>Academic integrity is one of the highest values that Purdue University holds. Individuals are encouraged to
+        alert university officials to potential breaches of this value by either emailing
+        <a href="mailto:integrity@purdue.edu">integrity@purdue.edu</a> or by calling 765-494-1250. Concerns may be
+        reported anonymously.</p>
+      <p class="src">Purdue University &middot;
+        <a href="https://www.purdue.edu/odos/osrr/academic-integrity/index.php" target="_blank" rel="noopener">Office of Student Rights and Responsibilities</a></p>
+    </blockquote>
+
+    <p>This course also observes the
+      <a href="https://www.purdue.edu/odos/osrr/honor-pledge/index.php" target="_blank" rel="noopener">Purdue Honor Pledge</a>:</p>
+    <blockquote class="policy pledge">
+      <p>As a Boilermaker pursuing academic excellence, I pledge to be honest and true in all that I do. Accountable
+        together&mdash;We are Purdue.</p>
+    </blockquote>
+    <p>The work you submit must be your own. Unauthorized group work counts as academic dishonesty. The
+      course-specific rules below say what that means for this course&rsquo;s exams and programming assignments.</p>
 
     <h3>Exams</h3>
     <p>You must solve exam problems alone, and you may not seek advance knowledge of exam questions.</p>
@@ -193,51 +218,135 @@
     <p>Undisclosed LLM use is handled as any other undisclosed outside source.</p>
   </section>
 
-  <!-- NOTE TO MAINTAINER: the four statements below are institutional boilerplate.
-       Purdue often requires its OFFICIAL wording verbatim in a syllabus. Replace the
-       text here with the current official statements from
-       https://www.purdue.edu/provost/teachinglearning/syllabus-templates.html
-       before publishing to students. -->
+  <!-- NOTE TO MAINTAINER: the statements below are Purdue's own official wording, retrieved from the
+       sources cited in each section on 2026-12-28 and verified against the live pages. They are no longer
+       paraphrases. Two things to know:
+
+       1. Purdue requires the SECTION, not the wording. Its central guidance (Office of Innovative Learning,
+          "Purdue Simple Syllabus template tips & examples") marks Academic Integrity, Nondiscrimination,
+          Mental Health/Wellness, Accessibility, Accommodations and Emergency Preparedness as required
+          student-facing components, and says institutional text "may be published as is, edited, or added to."
+       2. Since Fall 2026, Simple Syllabus in Brightspace is mandatory for every instructor-of-record at West
+          Lafayette, to comply with Indiana's public-syllabus law. It PRE-POPULATES these components and updates
+          them each semester, but that pre-populated text sits behind Brightspace authentication and is not
+          published publicly. Before the term starts, open the Spring 2027 Simple Syllabus template in Brightspace
+          and diff its pre-populated statements against the ones below.
+
+       The old link in this comment, purdue.edu/provost/teachinglearning/syllabus-templates.html, is dead -
+       the entire /provost/teachinglearning/ path now 404s. Current home:
+       https://www.purdue.edu/innovativelearning/tools-resources/syllabus-guidelines/ -->
   <section id="nondiscrimination">
     <h2>Nondiscrimination Statement</h2>
-    <p>Purdue University is committed to maintaining a community which recognizes and values the inherent worth and
-      dignity of every person; fosters tolerance, sensitivity, understanding, and mutual respect among its members;
-      and encourages each individual to strive to reach their own potential.</p>
-    <p>See Purdue's
-      <a href="https://www.purdue.edu/purdue/ea_eou_statement.php" target="_blank" rel="noopener">nondiscrimination policy statement</a>.</p>
+    <!-- OFFICIAL WORDING, verbatim, 0 discrepancies against the live page (retrieved 2026-12-28):
+         https://www.purdue.edu/home/ea_eou_statement/  (canonical; the older
+         /purdue/ea_eou_statement.php still resolves). Note "his or her own potential" is Purdue's
+         published wording - do not modernize it without saying you have edited the statement. -->
+    <blockquote class="policy">
+      <p>Purdue University is committed to maintaining a community which recognizes and values the inherent worth and
+        dignity of every person; fosters tolerance, sensitivity, understanding, and mutual respect among its members;
+        and encourages each individual to strive to reach his or her own potential. The University believes that
+        intellectual and cultural diversity among its many members strengthens the institution, stimulates creativity,
+        promotes the exchange of ideas, and enriches campus life.</p>
+      <p>Purdue University views, evaluates, and treats all persons in any University related activity or circumstance
+        in which they may be involved, solely as individuals on the basis of their own personal abilities,
+        qualifications, and other relevant characteristics.</p>
+      <p>Purdue University prohibits discrimination against any member of the University community on the basis of
+        race, religion, color, sex, age, national origin or ancestry, genetic information, marital status, parental
+        status, sexual orientation, gender identity and expression, disability, or status as a veteran. The University
+        will conduct its programs, services and activities consistent with applicable federal, state and local laws,
+        regulations and orders and in conformance with the procedures and limitations as set forth in Purdue&rsquo;s
+        Equal Opportunity and Equal Access policy which provides specific contractual rights and remedies.</p>
+      <p>Any question of interpretation regarding this Nondiscrimination Policy Statement shall be referred to the
+        Vice President for Ethics and Compliance for final determination.</p>
+      <p class="src">Purdue University &middot;
+        <a href="https://www.purdue.edu/home/ea_eou_statement/" target="_blank" rel="noopener">Nondiscrimination Policy Statement</a></p>
+    </blockquote>
   </section>
 
-  <section id="disabilities">
-    <h2>Students with Disabilities</h2>
-    <p>If you have a disability that requires special academic accommodation, please speak with me as early in the
-      term as possible so we can discuss the barriers you are encountering. I will treat the conversation as
-      confidential.</p>
-    <p>Accommodations are arranged through the Disability Resource Center:
-      <a href="mailto:drc@purdue.edu">drc@purdue.edu</a> &middot; 765-494-1247 &middot;
-      <a href="https://www.purdue.edu/drc/" target="_blank" rel="noopener">purdue.edu/drc</a>.</p>
+  <section id="accessibility">
+    <h2>Accessibility and Accommodations</h2>
+    <!-- OFFICIAL WORDING, verbatim, 0 discrepancies against the live page (retrieved 2026-12-28):
+         https://www.purdue.edu/drc/Instructors/syllabus-statement.php
+         ("Disability-Related Accommodations Syllabus Statement"). The missing full stop after the
+         course-accommodation-letter URL is Purdue's, and is preserved. Section renamed from
+         "Students with Disabilities" to match Purdue's own component name. -->
+    <blockquote class="policy">
+      <p>Purdue University strives to make learning experiences accessible to all participants. If you anticipate or
+        experience physical or academic barriers based on disability, you are encouraged to contact the Disability
+        Resource Center at: <a href="mailto:drc@purdue.edu">drc@purdue.edu</a> or by phone: 765-494-1247, as soon as
+        possible.</p>
+      <p>If the Disability Resource Center (DRC) has determined reasonable accommodations that you would like to
+        utilize in my class, you must send me your Course Accommodation Letter. Instructions on sharing your Course
+        Accommodation Letter can be found by visiting:
+        <a href="https://www.purdue.edu/drc/students/course-accommodation-letter.php" target="_blank" rel="noopener">https://www.purdue.edu/drc/students/course-accommodation-letter.php</a>
+        Additionally, you are strongly encouraged to contact me as soon as possible to discuss implementation of your
+        accommodations.</p>
+      <p class="src">Purdue University &middot;
+        <a href="https://www.purdue.edu/drc/" target="_blank" rel="noopener">Disability Resource Center</a></p>
+    </blockquote>
   </section>
 
   <section id="emergency">
-    <h2>Emergency Preparation</h2>
-    <p>In the event of a major campus emergency, the requirements, deadlines and grading in this course are subject to
-      change. Any changes will be posted on this site, or communicated by email or phone.</p>
-    <p>Check your <code>@purdue.edu</code> email regularly &mdash; it is the official channel for course announcements.</p>
+    <h2>Emergency Preparedness</h2>
+    <!-- OFFICIAL WORDING, verbatim, 0 discrepancies. Purdue's published Emergency Preparation sample
+         language, from "Required Components for a Purdue Syllabus" (Spring 2023 revision, updated
+         Dec. 20, 2022), retrieved and byte-compared 2026-12-28:
+         https://www.purdue.edu/innovativelearning/download/required-components-for-a-purdue-syllabus-2/?wpdmdl=4567
+         Identical in the Fall 2022 revision, so the wording is stable across both official revisions.
+         Heading uses Purdue's current component name "Emergency Preparedness"; the 2022/2023 document
+         calls it "Emergency Preparation". -->
+    <blockquote class="policy">
+      <p>In the event of a major campus emergency, course requirements, deadlines and grading percentages are subject
+        to changes that may be necessitated by a revised semester calendar or other circumstances beyond the
+        instructor&rsquo;s control. Relevant changes to this course will be posted onto the course website or can be
+        obtained by contacting the instructors or TAs via email or phone. You are expected to read your
+        <code>@purdue.edu</code> email on a frequent basis.</p>
+      <p class="src">Purdue University &middot;
+        <a href="https://www.purdue.edu/innovativelearning/tools-resources/syllabus-guidelines/" target="_blank" rel="noopener">Syllabus guidelines</a></p>
+    </blockquote>
   </section>
 
   <section id="mental-health">
-    <h2>Mental Health Statement</h2>
-    <p>This is a demanding course. If you are struggling, you are not alone and the following resources exist for you:</p>
-    <ul>
-      <li><strong>Feeling overwhelmed?</strong> Download the free
-        <a href="https://www.purdue.edu/caps/" target="_blank" rel="noopener">WellTrack</a> app for self-guided tools.</li>
-      <li><strong>Need support or information?</strong> The Office of the Dean of Students offers drop-in hours,
-        Monday&ndash;Friday, 8:00 AM &ndash; 5:00 PM.</li>
-      <li><strong>Need urgent help?</strong> Counseling and Psychological Services (CAPS) &middot; 765-494-6995
-        &middot; available 24 hours a day, 7 days a week.</li>
-      <li><strong>Want one-to-one coaching?</strong>
-        <a href="https://engineering.purdue.edu/ECE/TaskHuman" target="_blank" rel="noopener">TaskHuman</a> is free for
-        College of Engineering students.</li>
-    </ul>
+    <h2>Mental Health and Basic Needs</h2>
+    <!-- OFFICIAL WORDING, verbatim, 0 wording discrepancies. Both statements are University Senate
+         boilerplate, quoted from the Purdue offices' boilerplate library compiled by the College of
+         Liberal Arts / ICaP (Fall 2025 edition), downloaded and byte-compared 2026-12-28:
+         https://www.cla.purdue.edu/academic/english/icap/docs_images/boilerplate-library-fall2025-0813.docx
+         Purdue publishes these as TWO separate statements from two Senate actions, so they are kept separate.
+
+         ONE deliberate change: the Basic Needs statement as published points at
+         https://www.purdue.edu/caps/students/resources/self-help/basic-needs.php, which is now a 404.
+         The Basic Needs Program's live home, https://www.purdue.edu/studentsuccess/basicneeds/, is used
+         instead rather than sending a student in difficulty to a dead page.
+
+         The authoritative current text lives in Brightspace Simple Syllabus and is not public; the
+         pre-populated Basic Needs wording there is known to differ. Diff these before the term starts. -->
+    <blockquote class="policy">
+      <p>If you ever face challenges meeting your basic needs &mdash; like food, housing, transportation, healthcare,
+        childcare or access to technology &mdash; Purdue can help. Contact the Office of the Dean of Students to seek
+        help with immediate needs and support on campus. Visit
+        <a href="https://www.purdue.edu/odos/" target="_blank" rel="noopener">www.purdue.edu/odos</a> or email
+        <a href="mailto:odos@purdue.edu">odos@purdue.edu</a>. The Purdue Basic Needs Program connects students with
+        off-campus resources and provides one-on-one basic needs consultation. Visit them at
+        <a href="https://www.purdue.edu/studentsuccess/basicneeds/" target="_blank" rel="noopener">https://www.purdue.edu/studentsuccess/basicneeds/</a>
+        or email <a href="mailto:basicneeds@purdue.edu">basicneeds@purdue.edu</a>.</p>
+      <p class="src">Basic needs statement &middot; University Senate, 2020</p>
+    </blockquote>
+
+    <blockquote class="policy">
+      <p>Purdue University is committed to advancing the mental health and well-being of its students. If you or
+        someone you know is feeling overwhelmed, depressed, and/or in need of support, services are available. For
+        help, such individuals should contact Counseling and Psychological Services (CAPS) at
+        <a href="tel:+17654946995">(765) 494-6995</a> or
+        <a href="https://www.purdue.edu/caps/" target="_blank" rel="noopener">https://www.purdue.edu/caps/</a> during
+        and after hours, on weekends and holidays, or by going to the CAPS offices in West Lafayette or
+        Indianapolis.</p>
+      <p class="src">CAPS information &middot; University Senate, 2017, ed 2024</p>
+    </blockquote>
+
+    <p class="small">One additional resource, not part of Purdue&rsquo;s official statements:
+      <a href="https://engineering.purdue.edu/ECE/TaskHuman" target="_blank" rel="noopener">TaskHuman</a> offers
+      one-to-one coaching free to College of Engineering students.</p>
   </section>
 
   <section id="staff">

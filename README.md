@@ -44,18 +44,46 @@ Find them all with:
 grep -rn 'TBA\|To be announced' --include='*.html' .
 ```
 
-### Institutional boilerplate — replace with Purdue's official wording
+### Institutional statements — now Purdue's official wording
 
-The four statements near the bottom of `index.html` — **nondiscrimination, students with
-disabilities, emergency preparation, and mental health** — are paraphrases. Purdue generally
-requires its *official* wording verbatim in a syllabus, and the approved text changes from term
-to term. Copy the current versions from the
-[Provost's syllabus templates](https://www.purdue.edu/provost/teachinglearning/syllabus-templates.html)
-and paste them in before publishing. There is an HTML comment marking the block.
+The five institutional statements in `index.html` — **academic integrity, nondiscrimination,
+accessibility and accommodations, emergency preparedness, and mental health / basic needs** — are
+no longer paraphrases. Each was retrieved from its authoritative Purdue source on **2026-12-28**
+and byte-compared against the live page or document. Every section carries an HTML comment naming
+its source URL, its retrieval date, and any change made to it.
 
-The academic integrity and LLM policies are modelled on the other ECE 469 section's published
-policy. Confirm they match what you actually intend to enforce — especially the LLM policy, since
-you are the one who will have to apply it.
+| Statement | Source |
+|---|---|
+| Academic Integrity | [Simple Syllabus template tips & examples](https://www.purdue.edu/innovativelearning/purdue-simple-syllabus-template-tips-examples/), Office of Innovative Learning |
+| Honor Pledge | [OSRR](https://www.purdue.edu/odos/osrr/honor-pledge/index.php) |
+| Nondiscrimination | [Nondiscrimination Policy Statement](https://www.purdue.edu/home/ea_eou_statement/) |
+| Accessibility and Accommodations | [DRC syllabus statement](https://www.purdue.edu/drc/Instructors/syllabus-statement.php) |
+| Emergency Preparedness | [Required Components for a Purdue Syllabus](https://www.purdue.edu/innovativelearning/tools-resources/syllabus-guidelines/), Spring 2023 revision |
+| Mental health / basic needs | University Senate 2020 and 2017 (ed. 2024), via the [ICaP boilerplate library](https://www.cla.purdue.edu/academic/english/icap/docs_images/boilerplate-library-fall2025-0813.docx), Fall 2025 |
+
+**Two deliberate departures from the published text,** both to avoid sending students somewhere
+broken. Each is marked in an HTML comment at the point of use:
+
+1. Purdue's academic-integrity sample language still prints the reporting number `765-494-8778`,
+   which no current Purdue page publishes. OSRR's own page publishes **765-494-1250**, so that is
+   used instead.
+2. The Basic Needs statement as published points at
+   `purdue.edu/caps/students/resources/self-help/basic-needs.php`, now a **404**. The program's
+   live home, <https://www.purdue.edu/studentsuccess/basicneeds/>, is used instead.
+
+**Still to do before the term starts.** Purdue requires the *sections*, not the wording — its
+guidance says institutional text "may be published as is, edited, or added to." But since Fall
+2026, **Simple Syllabus in Brightspace is mandatory** for every instructor-of-record at West
+Lafayette (Indiana's public-syllabus law), and it *pre-populates* these components and refreshes
+them each semester. That pre-populated text is behind Brightspace authentication and is not public,
+so it could not be diffed here — and the Basic Needs wording there is known to differ. **Open the
+Spring 2027 Simple Syllabus template in Brightspace and compare it against these sections.**
+
+The academic integrity rules *below* the quoted statement — exam conduct, the discuss-in-general-terms
+rule, the two-strike penalty, and the `//LLMPROMPT:` disclosure requirement — are course policy, not
+Purdue boilerplate, and are modelled on the other ECE 469 section's published policy. Confirm they
+match what you actually intend to enforce, especially the LLM policy, since you are the one who will
+have to apply it.
 
 ## Publishing to GitHub Pages
 
