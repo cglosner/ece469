@@ -425,6 +425,50 @@ tbody tr.subtotal-row td {
 }
 tbody tr.subtotal-row:hover td { background: var(--bg-alt); }
 
+/* Per-lab fact table: a key/value block, not a data grid - the row headers carry
+   the weight, so they get the label treatment and the cells stay quiet. */
+table.meta { font-size: .94rem; }
+table.meta th[scope="row"] {
+  width: 10rem;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  vertical-align: baseline;
+}
+
+/* Lab-to-lab stepper. */
+.lab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 2.4rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border-soft);
+}
+.lab-nav a {
+  padding: .4rem .85rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  font-size: .84rem;
+  font-weight: 620;
+  text-decoration: none;
+}
+.lab-nav a:hover { background: var(--bg-alt); border-color: var(--border); }
+@media print { .lab-nav { display: none; } }
+
+/* Provisional-date marker: visible, but must not read as a footnote link. */
+abbr.prov {
+  margin-left: .12em;
+  color: var(--gold-deep);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: help;
+}
+:root[data-theme="dark"] abbr.prov,
+:root:not([data-theme="light"]) abbr.prov { color: var(--gold); }
+
 /* Deadline-only rows: a due date that lands on a day this section does not meet.
    Not a class meeting, so it must not read as one - no fill, muted text - but the
    due pill still has to be findable, hence the gold left marker. */

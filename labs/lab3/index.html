@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 3 - User Environments | ECE 469 - Spring 2027</title>
+<meta name="description" content="ECE 469 Lab 3: User Environments. Spring 2027 MWF section.">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <p class="eyebrow"><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue University &middot; Elmore Family School of ECE</a></p>
+    <h1 class="course-title"><a href="../../index.html">ECE 469 &mdash; Operating Systems Engineering</a></h1>
+    <p class="term">Spring 2027 &middot; MWF Section</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+  <a href="../../index.html">Home</a>
+  <a href="../../schedule/">Schedule</a>
+  <a href="../" class="active">Labs</a>
+  <a href="../../materials/">Reference Materials</a>
+  <span class="spacer"></span>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">&#9680;</button>
+</div></nav>
+
+<main>
+
+  <section>
+    <h2>Lab 3 &mdash; User Environments <span class="weight">10%</span></h2>
+    <p>Run user code, safely.</p>
+    <div class="table-wrap">
+      <table class="meta">
+        <tbody>
+          <tr><th scope="row">Released</th><td>Mon Feb 15 <abbr class="prov" title="Provisional - the course has not published this date yet; it will not move earlier">*</abbr></td></tr>
+          <tr><th scope="row">Due</th><td>Fri Mar 5, 11:59 PM <abbr class="prov" title="Provisional - the course has not published this date yet; it will not move earlier">*</abbr></td></tr>
+          <tr><th scope="row">Weight</th><td>10%</td></tr>
+          <tr><th scope="row">Exercises</th><td>10 exercises (previous term)</td></tr>
+          <tr><th scope="row">Handout</th><td><span class="pill">TBA</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout tbd">
+      <p><strong>Not released yet.</strong> As of <strong>December&nbsp;29, 2026</strong> the course has
+        published handouts for Lab&nbsp;0 and Lab&nbsp;1 only, and the starter repository
+        <a href="https://github.com/EE469/jos" target="_blank" rel="noopener">EE469/jos</a> has just a
+        <code>lab1</code> branch. Everything on this page is carried over from the previous term and is
+        <strong>provisional</strong> until the handout appears.</p>
+    </div>
+
+    <ul>
+      <li><strong>Part 1</strong> &mdash; environments: allocating one, loading an ELF binary into it, and entering user mode.</li>
+      <li><strong>Part 2</strong> &mdash; exceptions and interrupts: the IDT, the trap frame, and dispatching to a handler.</li>
+      <li><strong>Part 3</strong> &mdash; system calls: the user/kernel boundary, argument checking, and page faults raised by user code.</li>
+    </ul>
+    <p class="small">The first lab where a mistake is a security hole rather than a crash. Validate every pointer a
+      user process hands you.</p>
+    <p class="small"><strong>You edit:</strong> <code>kern/env.c</code>, <code>kern/trapentry.S</code>,
+      <code>kern/trap.c</code>, <code>kern/syscall.c</code>, <code>kern/pmap.c</code>, <code>lib/libmain.c</code>,
+      plus <code>answers-lab3.txt</code>.</p>
+  </section>
+
+  <nav class="lab-nav" aria-label="Lab navigation"><a href="../lab2/">&larr; Lab 2</a> <a href="../">All labs</a> <a href="../lab4/">Lab 4 &rarr;</a></nav>
+
+</main>
+
+<footer class="site-footer"><div class="footer-inner">
+  <div>
+    <p><strong>ECE 469 &mdash; Operating Systems Engineering</strong></p>
+    <p>Elmore Family School of Electrical and Computer Engineering</p>
+    <p>Purdue University &middot; Indianapolis, IN, USA</p>
+  </div>
+  <div>
+    <p>&copy; <span id="year">2027</span> Connor Glosner</p>
+    <p><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue ECE</a></p>
+  </div>
+</div></footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

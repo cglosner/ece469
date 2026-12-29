@@ -96,28 +96,58 @@ mid_cut=max(p['num'] for p in plan if p['date']<MIDTERM)
 #
 # Edit these two tables. Do not hand-edit schedule/index.html.
 
+# Lab DUE dates marked confirmed=True are published by the course itself at
+# https://purs3lab.github.io/ee469/labs/ and are COURSE-WIDE: both sections share one
+# Piazza and one Brightspace, so they are not ours to move. Release dates are legitimately
+# per-section - the course releases on its own first class meeting (Tue Jan 12), this
+# section releases on ours (Mon Jan 11).
+#
+# confirmed=False means the course has published NOTHING for that lab yet. As of
+# 2026-12-29 only Lab 0 and Lab 1 exist upstream: _assignments/ on the spring2027 branch
+# holds just 00, 01, CheckYourC and vscodedebugging, and EE469/jos has only a 'lab1'
+# branch. Labs 2-5 dates below are therefore OUR placement, carried over from the
+# previous term's shape, and are flagged provisional on the page. Replace them, and flip
+# the flag, as upstream publishes each one.
+
 LAB_DATES = [
-    # (lab, out, due)
-    (0, date(2027, 1, 11), date(2027, 1, 15)),
-    (1, date(2027, 1, 13), date(2027, 1, 22)),
-    (2, date(2027, 1, 25), date(2027, 2, 12)),
-    (3, date(2027, 2, 15), date(2027, 3,  5)),
-    (4, date(2027, 3,  8), date(2027, 4,  2)),
-    (5, date(2027, 4,  5), date(2027, 4, 30)),
+    # (lab, out, due, due_confirmed)
+    (0, date(2027, 1, 11), date(2027, 1, 12), True),
+    (1, date(2027, 1, 11), date(2027, 1, 22), True),
+    (2, date(2027, 1, 25), date(2027, 2, 12), False),
+    (3, date(2027, 2, 15), date(2027, 3,  5), False),
+    (4, date(2027, 3,  8), date(2027, 4,  2), False),
+    (5, date(2027, 4,  5), date(2027, 4, 30), False),
 ]
 
+# Setup deliverables that are not labs but carry their own published deadlines. Only the
+# due pill is emitted - all of them are released on day one, which the labs page states,
+# and four "out" pills on one row is noise.
+SETUP_DATES = [
+    # (label, due, due_confirmed)
+    ('Background self-check', date(2027, 1, 13), True),
+    ('Debugging setup',       date(2027, 1, 19), True),
+]
+
+# Ten quizzes, given in class. The course publishes the count and the weight (10 quizzes,
+# best 5 counted, 5% total) but no dates, so this placement is ours. Quizzes must fall on
+# a teaching session; that is asserted below.
 QUIZ_DATES = [
     date(2027, 1, 22), date(2027, 1, 29), date(2027, 2,  5), date(2027, 2, 12),
     date(2027, 2, 19), date(2027, 2, 26), date(2027, 3,  5), date(2027, 3, 26),
     date(2027, 4,  2), date(2027, 4,  9),
 ]
 
+PROV = ('<abbr class="prov" title="Provisional - the course has not published this '
+        'date yet; it will not move earlier">*</abbr>')
+
 events = {}
 def add(dt, txt): events.setdefault(dt, []).append(txt)
 
-for lab, out_d, due_d in LAB_DATES:
+for lab, out_d, due_d, ok in LAB_DATES:
     add(out_d, '<span class="pill">Lab %d out</span>' % lab)
-    add(due_d, '<span class="pill due">Lab %d due</span>' % lab)
+    add(due_d, '<span class="pill due">Lab %d due%s</span>' % (lab, '' if ok else PROV))
+for label, due_d, ok in SETUP_DATES:
+    add(due_d, '<span class="pill due">%s due%s</span>' % (label, '' if ok else PROV))
 for i, qd in enumerate(QUIZ_DATES, 1):
     add(qd, '<span class="pill">Quiz %d</span>' % i)
 

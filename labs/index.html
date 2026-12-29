@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Labs | ECE 469 - Spring 2027</title>
-<meta name="description" content="The five JOS-based labs for ECE 469: boot loader, memory management, user environments, preemptive multitasking, and the file system and shell.">
+<meta name="description" content="The six JOS-based labs for ECE 469: setup, boot loader, memory management, user environments, preemptive multitasking, and the file system and shell.">
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 </head>
@@ -31,171 +31,123 @@
 
   <section>
     <h2>Labs</h2>
-    <p>The labs are the course. Over five assignments you will take
+    <p>The labs are the course. Over five graded assignments you will take
       <a href="https://pdos.csail.mit.edu/6.828/2018/jos.git" target="_blank" rel="noopener">JOS</a> from a machine
       that does nothing to a kernel that boots, manages memory, runs user processes on multiple CPUs, and mounts a
-      file system you can drive from a shell.</p>
+      file system you can drive from a shell. JOS has Unix-like functions but is built in an
+      <strong>exokernel</strong> style &mdash; most functionality lives in user-level libraries rather than in the
+      kernel itself.</p>
     <p>They are worth <strong>50% of your grade</strong> and they get harder fast &mdash; Lab 4 alone is worth nine
       times Lab 1. Start each one the day it is released.</p>
+
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Lab</th><th>Topic</th><th class="num">Weight</th><th>Handout</th></tr></thead>
+        <thead><tr><th>Lab</th><th>Topic</th><th class="num">Weight</th><th>Due</th><th>Handout</th></tr></thead>
         <tbody>
-          <tr class="break-row"><td>0</td><td>Setup &mdash; toolchain, VS Code debugging, C self-check</td>
-            <td class="num">ungraded</td><td><span class="pill">TBA</span></td></tr>
-          <tr><td>1</td><td>Booting a PC <small>&mdash; 12 exercises</small></td><td class="num">2%</td><td><span class="pill">TBA</span></td></tr>
-          <tr><td>2</td><td>Memory management <small>&mdash; 5 exercises</small></td><td class="num">5.5%</td><td><span class="pill">TBA</span></td></tr>
-          <tr><td>3</td><td>User environments <small>&mdash; 10 exercises</small></td><td class="num">10%</td><td><span class="pill">TBA</span></td></tr>
-          <tr><td>4</td><td>Preemptive multitasking <small>&mdash; 15 exercises</small></td><td class="num">18%</td><td><span class="pill">TBA</span></td></tr>
-          <tr><td>5</td><td>File system, spawn and shell <small>&mdash; 10 exercises</small></td><td class="num">14.5%</td><td><span class="pill">TBA</span></td></tr>
+          <tr class="break-row"><td>0</td><td><a href="lab0/">Setup</a> <small>&mdash; toolchain, self-check, debugger</small></td>
+            <td class="num">ungraded</td><td>Jan 12 &ndash; 19</td><td><a href="https://purs3lab.github.io/ee469/assignments/00_assignment" target="_blank" rel="noopener">Course</a></td></tr>
+          <tr><td>1</td><td><a href="lab1/">Booting a PC</a> <small>&mdash; 13 exercises</small></td>
+            <td class="num">2%</td><td>Fri Jan 22</td><td><a href="https://purs3lab.github.io/ee469/assignments/01_assignment" target="_blank" rel="noopener">Course</a></td></tr>
+          <tr><td>2</td><td><a href="lab2/">Memory management</a></td>
+            <td class="num">5.5%</td><td>Fri Feb 12<abbr class="prov" title="Provisional - the course has not published this date yet; it will not move earlier">*</abbr></td><td><span class="pill">TBA</span></td></tr>
+          <tr><td>3</td><td><a href="lab3/">User environments</a></td>
+            <td class="num">10%</td><td>Fri Mar 5<abbr class="prov" title="Provisional - the course has not published this date yet; it will not move earlier">*</abbr></td><td><span class="pill">TBA</span></td></tr>
+          <tr><td>4</td><td><a href="lab4/">Preemptive multitasking</a></td>
+            <td class="num">18%</td><td>Fri Apr 2<abbr class="prov" title="Provisional - the course has not published this date yet; it will not move earlier">*</abbr></td><td><span class="pill">TBA</span></td></tr>
+          <tr><td>5</td><td><a href="lab5/">File system, spawn and shell</a></td>
+            <td class="num">14.5%</td><td>Fri Apr 30<abbr class="prov" title="Provisional - the course has not published this date yet; it will not move earlier">*</abbr></td><td><span class="pill">TBA</span></td></tr>
         </tbody>
-        <tfoot><tr><td colspan="2">Total</td><td class="num">50%</td><td></td></tr></tfoot>
+        <tfoot><tr><td colspan="2">Total</td><td class="num">50%</td><td colspan="2"></td></tr></tfoot>
       </table>
     </div>
-    <p class="small">Handout links and exact due dates are posted here and on Piazza as each lab is released.
-      Due dates are listed in the <a href="../schedule/">schedule</a>.</p>
 
     <div class="callout">
-      <p><strong>Each lab builds on the one before it.</strong> You cannot start Lab 3 from a broken Lab 2 &mdash;
-        completing a lab is effectively required before the next one is workable, but marks are awarded only for
-        what you hand in by its own deadline. Falling one lab behind compounds.</p>
+      <p><strong>Deadlines belong to the course, not to this section.</strong> Both sections share one Piazza and
+        one Brightspace, so a lab is due at the same moment for everyone &mdash; which means a deadline can fall on
+        a day this section does not meet. Lab&nbsp;0 is due on a Tuesday and the debugging setup on another.</p>
+      <p>A date marked <abbr class="prov" title="Provisional - the course has not published this date yet; it will not move earlier">*</abbr> is <strong>provisional</strong>. The course has released handouts and deadlines
+        for Lab&nbsp;0 and Lab&nbsp;1 only; Labs&nbsp;2&ndash;5 have no handout, no deadline and no starter branch
+        yet, so those dates are this section's placement carried over from the previous term. They will not move
+        <em>earlier</em>. Each lab page says plainly whether it is real yet.</p>
     </div>
+
+    <p class="small">Handouts are published on the course site and linked from each lab page here, rather than
+      copied, so there is only ever one authoritative version. Announcements go to Piazza.</p>
   </section>
 
   <section>
-    <h2>Lab 0 &mdash; Setup <span class="weight">ungraded</span></h2>
-    <p>Before Lab 1 opens there are three short setup tasks. None of them carry marks and all of them will cost you
-      a week if you skip them:</p>
+    <h2>Late Policy</h2>
     <ul>
-      <li><strong>Lab 0 &mdash; Setup.</strong> Get the JOS tree, the 32-bit toolchain and QEMU building and running.</li>
-      <li><strong>VS Code debugging setup.</strong> Attach a debugger to the kernel running under QEMU, so that when
-        Lab 1 asks you to single-step the BIOS you are not also fighting your editor.</li>
-      <li><strong>C background self-check.</strong> A short diagnostic on the C you are assumed to already have.
-        It is not graded; it is there so you find out in week one rather than week six.</li>
+      <li>Each student has <strong>2 free late days</strong>.</li>
+      <li>You can use late days for assignments. A late day extends the deadline <strong>24 hours</strong>.</li>
+      <li>Once you have used both late days, the penalty is <strong>10% for each additional late day</strong>.</li>
+      <li>All additional requests for late submissions should come through the
+        <a href="https://www.purdue.edu/odos/" target="_blank" rel="noopener">Office of the Dean of Students</a>.</li>
+      <li>Out-of-band requests for late submissions will be ignored.</li>
     </ul>
+    <p class="small">This is the course-wide policy and applies identically in both sections.</p>
   </section>
 
   <section>
-    <h2>Lab 1 &mdash; Booting a PC <span class="weight">2%</span></h2>
-    <p>Get familiar with x86 assembly, the QEMU emulator, and the PC boot process.</p>
-    <ul>
-      <li>Part 1: the PC at power-on, the BIOS, and how to drive the emulator and GDB together.</li>
-      <li>Part 2: the boot loader &mdash; the first 512 bytes, the switch from real mode to 32-bit protected mode,
-        and loading an ELF kernel off the disk.</li>
-      <li>Part 3: the kernel &mdash; a minimal <code>printf</code>, the stack, and a kernel monitor with a backtrace
-        command.</li>
-    </ul>
-    <p class="small">This lab is small on purpose. Its real job is to make sure your toolchain works and that you can
-      read a stack frame in GDB &mdash; both of which you will need for every lab after it.</p>
-    <p class="small"><strong>You edit:</strong> <code>lib/printfmt.c</code>, <code>kern/kdebug.c</code>,
-      <code>kern/monitor.c</code>. <strong>Extra credit:</strong> one challenge &mdash; colour output in the
-      console, demonstrated by a <code>show</code> monitor command.</p>
-  </section>
-
-  <section>
-    <h2>Lab 2 &mdash; Memory Management <span class="weight">5.5%</span></h2>
-    <p>Write the kernel's memory manager.</p>
-    <ul>
-      <li>Part 1: physical page management &mdash; a free page list, and an allocator the rest of the kernel builds on.</li>
-      <li>Part 2: virtual memory &mdash; page directories, page tables, mapping and unmapping, and reference counting.</li>
-      <li>Part 3: the kernel address space &mdash; permissions, and the mapping layout JOS expects.</li>
-    </ul>
-    <p class="small">Every bug after this point will look like a memory bug, so it pays to be exact here.</p>
-    <p class="small"><strong>You edit:</strong> <code>kern/pmap.c</code>, plus written answers in
-      <code>answers-lab2.txt</code>. <strong>Extra credit:</strong> one challenge &mdash; monitor commands
-      to dump and manipulate page mappings.</p>
-  </section>
-
-  <section>
-    <h2>Lab 3 &mdash; User Environments <span class="weight">10%</span></h2>
-    <p>Run user code, safely.</p>
-    <ul>
-      <li>Part 1: environments &mdash; allocating one, loading an ELF binary into it, and entering user mode.</li>
-      <li>Part 2: exceptions and interrupts &mdash; the IDT, the trap frame, and dispatching to a handler.</li>
-      <li>Part 3: system calls &mdash; the user/kernel boundary, argument checking, and page faults raised by user code.</li>
-    </ul>
-    <p class="small">The first lab where a mistake is a security hole rather than a crash. Validate every pointer a
-      user process hands you.</p>
-    <p class="small"><strong>You edit:</strong> <code>kern/env.c</code>, <code>kern/trapentry.S</code>,
-      <code>kern/trap.c</code>, <code>kern/syscall.c</code>, <code>kern/pmap.c</code>, <code>lib/libmain.c</code>,
-      plus <code>answers-lab3.txt</code>. <strong>Extra credit:</strong> two challenges.</p>
-  </section>
-
-  <section>
-    <h2>Lab 4 &mdash; Preemptive Multitasking <span class="weight">18%</span></h2>
-    <p>The largest lab in the course at fifteen exercises, and the one most likely to be submitted at 11:58 PM.</p>
-    <ul>
-      <li>Part 1: multiprocessor support &mdash; booting the other CPUs, per-CPU state, and the big kernel lock.</li>
-      <li>Part 2: round-robin scheduling and a <code>fork</code> that copies an address space.</li>
-      <li>Part 3: copy-on-write fork, user-level page fault handling, and inter-process communication.</li>
-    </ul>
-    <p class="small">Concurrency bugs do not reproduce on demand. Build a habit of reasoning about the invariant a
-      lock protects, rather than adding locks until the symptom goes away.</p>
-    <p class="small"><strong>You edit:</strong> <code>kern/init.c</code>, <code>kern/sched.c</code>,
-      <code>kern/trap.c</code>, <code>kern/trapentry.S</code>, <code>kern/syscall.c</code>, <code>kern/env.c</code>,
-      <code>kern/pmap.c</code>, <code>lib/pfentry.S</code>, <code>lib/pgfault.c</code>, <code>lib/fork.c</code>,
-      <code>lib/ipc.c</code>. <strong>Note:</strong> this lab's six challenge problems carry
-      <strong>no extra credit</strong> &mdash; they are there for interest only.</p>
-  </section>
-
-  <section>
-    <h2>Lab 5 &mdash; File System, Spawn and Shell <span class="weight">14.5%</span></h2>
-    <p>Give the kernel persistence and a user interface.</p>
-    <ul>
-      <li>Part 1: the file system &mdash; the block cache, the block bitmap, and reading and writing files.</li>
-      <li>Part 2: the file system as a server process, reached over IPC.</li>
-      <li>Part 3: <code>spawn</code>, file descriptors, pipes, and a working shell.</li>
-    </ul>
-    <p class="small">At the end of this lab you can type a command into an operating system you wrote. That is the
-      point of the course.</p>
-    <p class="small"><strong>You edit:</strong> <code>fs/bc.c</code>, <code>fs/fs.c</code>, <code>fs/serv.c</code>,
-      <code>lib/file.c</code>, <code>lib/fork.c</code>, <code>lib/spawn.c</code>, <code>kern/syscall.c</code>,
-      <code>kern/trap.c</code>, <code>kern/env.c</code>, <code>user/sh.c</code>. <strong>Extra credit:</strong> of
-      six challenges only the first carries credit &mdash; interrupt-driven IDE disk access.</p>
+    <h2>Collaboration</h2>
+    <div class="callout">
+      <p><strong>The labs must be done individually. Group work is not allowed.</strong></p>
+    </div>
+    <p>You may discuss the labs <strong>in general terms</strong> with your classmates, and you may ask the TAs and
+      the instructor anything. You may <strong>not</strong> look at, copy, or share code &mdash; including with
+      students who took this course in a previous term, and including by leaving your work where someone else can
+      find it. Any outside source must be acknowledged in a comment at the top of the file it affected, and if you
+      use an LLM, record the prompt next to the code it produced.</p>
+    <p class="small">If you worked in a pair in a previous offering of this course, note that the rule
+      <strong>changed for Spring 2027</strong>: submissions are individual, and each student submits their own
+      work.</p>
   </section>
 
   <section>
     <h2>Environment</h2>
-    <p>The labs are developed and graded on the <strong>networked Linux machines</strong> provided for the course.
-      You are welcome to work on your own machine, but <strong>your submission must build and run in the course
-      environment</strong> &mdash; "it worked on my laptop" is not a grading category.</p>
+    <p>Do the labs either by logging into <code>eceprog</code>, following the steps in
+      <a href="lab0/">Lab&nbsp;0</a>, or on a local <strong>Ubuntu 22.04</strong> machine, following the
+      corresponding steps. You are welcome to develop wherever you like, but <strong>your submission must build and
+      run in the course environment</strong> &mdash; "it worked on my laptop" is not a grading category.</p>
     <p>You will be working with:</p>
     <ul>
-      <li><strong>QEMU</strong> &mdash; the emulator your kernel runs in, with its built-in GDB stub.</li>
-      <li><strong>GCC and GNU Make</strong> &mdash; a 32-bit x86 target, so expect <code>-m32</code> and a linker script.</li>
+      <li><strong>QEMU</strong> &mdash; the emulator your kernel runs in, with its built-in GDB stub. You build it
+        yourself from the course's patched fork; the patches are required by later labs.</li>
+      <li><strong>GCC and GNU Make</strong> &mdash; a 32-bit x86 target, so expect <code>-m32</code> and a linker
+        script.</li>
       <li><strong>GDB</strong> &mdash; remote-attached to QEMU. Learn <code>si</code>, <code>x/</code>,
         <code>info registers</code> and breakpoints on physical addresses early; you will live in them.</li>
-      <li><strong>Git</strong> &mdash; the labs build on one another, so commit often. A lab that was working last
-        week is worth being able to get back to.</li>
+      <li><strong>Git</strong> &mdash; the labs are distributed and submitted through it.</li>
     </ul>
-    <div class="callout">
-      <p><strong>A note on debugging.</strong> A kernel cannot print its way out of every problem &mdash; sometimes
-        the bug is in the code that makes printing work. Getting comfortable in GDB is not optional in this course,
-        and a half hour spent on the debugging tutorials in the
-        <a href="../materials/">reference materials</a> will save you days.</p>
-    </div>
+    <p class="small">Setup details, including the <code>eceprog</code> host gotcha and how to verify your toolchain
+      targets <code>elf32-i386</code>, are on the <a href="lab0/">Lab&nbsp;0 page</a>.</p>
   </section>
 
   <section>
     <h2>Submission and Grading</h2>
-    <ul>
-      <li>Each lab is graded by an automated grader plus review by the teaching assistants.</li>
-      <li>Your code must compile in the course environment. <strong>Code that does not build scores zero</strong>, so
-        submit early and submit often; the last submission before the deadline is the one graded.</li>
-      <li>Grading disputes must be raised <strong>within one week</strong> &mdash; see the
-        <a href="../index.html#grading-policy">grading policy</a>.</li>
-      <li>The TAs normally make the final call on grading. If you believe a reference solution is wrong, bring it to
-        the instructor.</li>
-    </ul>
-    <h3>Late policy</h3>
-    <div class="callout tbd"><p>To be announced before Lab 1 is released, and posted here and on Piazza.</p></div>
-    <h3>Collaboration</h3>
-    <p>You may discuss the labs <strong>in general terms</strong> with your classmates and ask the TAs and the
-      instructor anything. You may <strong>not</strong> look at, copy, or share code. Any outside source must be
-      acknowledged in a comment at the top of the file it affected, and if you use an LLM, record the prompt next to
-      the code it produced. Similarity-detection tools are run on every submission. Read the full
-      <a href="../index.html#integrity">academic integrity policy</a> &mdash; the penalties are severe and they are
-      applied.</p>
+    <p>Commit your final changes, then run <code>make handin</code>, which produces
+      <code>lab&lt;N&gt;-handin.tar.gz</code>. Upload that tarball to <strong>Brightspace</strong>. Untracked files
+      are excluded, so commit before you hand in. Submissions by email are discarded unless pre-approved by the TA
+      or instructor.</p>
+    <p><code>make grade</code> runs the public autograder. Treat its score as an estimate, not a result: the final
+      grade depends on passing the provided script <em>and</em> additional tests that are not published.</p>
+    <ol>
+      <li>A compilation error, or an empty or malformed <code>tar.gz</code>, is <strong>zero points</strong>. This
+        is not an introductory programming class; that hurdle should be well behind you.</li>
+      <li>Faked or copied work of any kind &mdash; another student's solution, printing the expected output instead
+        of computing it, or pointing the Makefile at a TA-provided kernel while claiming it is yours &mdash; is
+        <strong>zero for the entire lab</strong>, plus a report to the School and the Dean of Students.</li>
+      <li>A core dump or a hang costs <strong>60%</strong> of that problem's points immediately.</li>
+      <li>Each student submits their own lab on Brightspace, and your grade is based on what you submit.</li>
+      <li>Grading disputes must be raised within one week &mdash; see the
+        <a href="../index.html#grading-policy">grading policy</a>. The TAs normally make the final call; if you
+        believe a reference solution is wrong, bring it to the instructor.</li>
+    </ol>
+    <div class="callout tbd">
+      <p><strong>There is no extra credit in Spring 2027.</strong> Challenge problems carried credit in previous
+        terms; that was removed course-wide for this offering. Lab&nbsp;1's colour-console task, which used to be an
+        optional challenge, is now a required exercise.</p>
+    </div>
   </section>
 
 </main>

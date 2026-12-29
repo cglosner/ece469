@@ -31,10 +31,9 @@ python3 -m http.server 8000 --directory .
 
 | Where | What | Current value |
 |---|---|---|
-| `index.html` — Instructor section | TAs, office hours | "To be announced" |
-| `labs/index.html` | Late policy | "To be announced" — but see the note below; the other section publishes one |
-| `labs/index.html` | Lab handout links | All six say "TBA" |
-| `materials/index.html` | Slides and handouts | Deliberately empty. Nothing is published yet. |
+| `index.html` — Instructor section | TAs, office hours | "To be announced" — still correct; upstream emptied its TA list too and has not refilled it |
+| `labs/lab2–5/` | Handouts, dates, exercise counts | Provisional. The course has not published these yet. |
+| `materials/index.html` | Slides and handouts | Deliberately empty. Nothing is published yet, upstream included. |
 
 ### Resolved — do not re-open these
 
@@ -159,6 +158,72 @@ Published on <https://purs3lab.github.io/ee469/>, currently "To be announced" he
   per additional late day.
 - That section's TAs are also unassigned for Spring 2027, so there is nothing to copy there yet.
 - Its meeting pattern for comparison: TTh 9:00–10:15 AM, BHEE 129, West Lafayette.
+
+### Synced from the course site, 2026-12-29
+
+The other section (<https://purs3lab.github.io/ee469/>, TTh, West Lafayette) is the same course: one
+Piazza, one Brightspace, one set of labs. Its site is the authority for anything course-wide. Three
+commits landed there after the Spring 2027 rollover and changed real things:
+
+| Commit | Date | What |
+|---|---|---|
+| `fd345c537` | 2026-12-20 | Labs became individual; grading breakdown rewritten; **extra credit removed course-wide** |
+| `2c9e5b8e8` | 2026-12-21 | Added Lab 0, Lab 1, the VS Code guide and the C self-check |
+| `a1685045e` | 2026-12-21 | Added the midterm |
+
+What that forced here:
+
+- **Lab 1 has 13 required exercises, not 12.** Twelve are numbered; the thirteenth is *Exercise: Colored
+  Console*, unnumbered, between Exercise 8 and Exercise 9. It was a 1%-credit challenge in Spring 2026 and
+  was converted into a required exercise.
+- **There is no extra credit in Spring 2027.** Every "Extra credit: N challenges" line is gone from the lab
+  pages and the syllabus section now says so outright. Do not restore that wording from an old handout.
+- **Labs are strictly individual.** Upstream changed this deliberately on 2026-12-20, from a 2026 rule that
+  allowed pairs with Brightspace group enrolment.
+- **The late policy is published**, so it is no longer TBA. Copied with two fixes: their literal
+  `[Office of the Dean of Students](...)` markdown-rendering bug, and "will be ignore".
+- **Two deliverables we were missing** now appear with their own deadlines: the background self-check
+  (due Wed Jan 13) and the VS Code debugging setup (due Tue Jan 19).
+
+**Grading weights were confirmed, not changed.** Upstream's Spring 2027 breakdown is Lab 1 2%, Lab 2 5.5%,
+Lab 3 10%, Lab 4 18%, Lab 5 14.5%, labs 50%, quizzes 5%, midterm 22.5%, final 22.5% — exactly what this
+site already published. The archive's `ABET/Syllabus.pdf` figures were the stale ones. See "Percentages"
+below; that warning stands and is now independently corroborated.
+
+### What is real upstream and what is not
+
+Only **Lab 0 and Lab 1** exist for Spring 2027. The `spring2027` branch's `_assignments/` holds just
+`00_assignment.md`, `01_assignment.md`, `CheckYourC.md` and `vscodedebugging.md`, and
+[EE469/jos](https://github.com/EE469/jos) has a single `lab1` branch — so labs 2–5 have no handout, no
+deadline and no starter code. `spring2026` had all six, so this is genuinely not-yet-published rather than
+merely unlinked.
+
+Everything provisional is marked on the site with a `*` carrying a tooltip, and each of `labs/lab2/` through
+`labs/lab5/` opens with a "Not released yet" callout. **Dates for labs 2–5 are ours**, carried over from the
+previous term's shape. Flip `due_confirmed` in `tools/gensched.py` as each one lands.
+
+Exercise counts for labs 2–5 (5 / 10 / 15 / 10) are Spring 2026 figures and are labelled as such on each
+page. Lab 1's count already moved 12 → 13 between terms, so treat the rest as likely to shift.
+
+### Handouts are linked, not copied
+
+Each lab page links the canonical handout on the course site rather than hosting a second copy. Lab 1's
+handout alone is 88 KB of exercise text derived from MIT 6.828 and OSU CS 444/544; forking it would mean
+students getting contradictory instructions the first time Machiry edits it. Our pages carry this section's
+summary, file lists and specifics, and send students upstream for the exercise text.
+
+### ⚠️ The midterm date is NOT settled
+
+This site says **Fri Mar 12**. Upstream says **Tue Mar 9, 2027 at 09:00**, added 2026-12-21.
+
+Mar 9 is a Tuesday and 9:00 AM is their TTh slot, so on its face that is their in-class exam and a MWF
+section would sit its own. But nothing published anywhere says whether the midterm is a **common exam across
+both sections** — and the two sections share one Piazza, one Brightspace and one grading scheme, which is
+exactly the setup where a common exam would be normal. Mar 12 was left in place rather than guessed at.
+**Ask before the schedule goes to students.** If it is common, Mar 12 is wrong and the midterm review on
+Mar 10 is wrong with it.
+
+Upstream publishes **no final exam date** at all, despite the final being 22.5%.
 
 ### Institutional statements — now Purdue's official wording
 

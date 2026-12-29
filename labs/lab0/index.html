@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 0 - Setup | ECE 469 - Spring 2027</title>
+<meta name="description" content="ECE 469 Lab 0: Setup. Spring 2027 MWF section.">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <p class="eyebrow"><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue University &middot; Elmore Family School of ECE</a></p>
+    <h1 class="course-title"><a href="../../index.html">ECE 469 &mdash; Operating Systems Engineering</a></h1>
+    <p class="term">Spring 2027 &middot; MWF Section</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+  <a href="../../index.html">Home</a>
+  <a href="../../schedule/">Schedule</a>
+  <a href="../" class="active">Labs</a>
+  <a href="../../materials/">Reference Materials</a>
+  <span class="spacer"></span>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">&#9680;</button>
+</div></nav>
+
+<main>
+
+  <section>
+    <h2>Lab 0 &mdash; Setup <span class="weight">ungraded</span></h2>
+    <p>Three short setup tasks, none of them worth marks and all of them capable of costing you a week if you skip them. They are the reason Lab&nbsp;1 is survivable.</p>
+    <div class="table-wrap">
+      <table class="meta">
+        <tbody>
+          <tr><th scope="row">Released</th><td>Mon Jan 11</td></tr>
+          <tr><th scope="row">Due</th><td>see the three deadlines below</td></tr>
+          <tr><th scope="row">Weight</th><td>ungraded</td></tr>
+          <tr><th scope="row">Handout</th><td><a href="https://purs3lab.github.io/ee469/assignments/00_assignment" target="_blank" rel="noopener">Course handout</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p><strong>The handout lives on the course site, not here.</strong> Both sections run the same labs from
+        the same handout, so this page deliberately does not keep a second copy that could drift out of step
+        with it. What is below is this section's summary and specifics; the exercise text is canonical
+        upstream.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Deliverable</th><th>Due</th><th>Handout</th></tr></thead>
+        <tbody>
+          <tr><td>Lab 0 &mdash; Setup <small>&mdash; toolchain, QEMU, <code>eceprog</code></small></td>
+            <td>Tue Jan 12, 11:59 PM</td>
+            <td><a href="https://purs3lab.github.io/ee469/assignments/00_assignment" target="_blank" rel="noopener">Course handout</a></td></tr>
+          <tr><td>Background self-check <small>&mdash; the C you are assumed to know</small></td>
+            <td>Wed Jan 13, 11:59 PM</td>
+            <td><a href="https://purs3lab.github.io/ee469/assignments/CheckYourC" target="_blank" rel="noopener">Course handout</a></td></tr>
+          <tr><td>VS Code debugging setup</td>
+            <td>Tue Jan 19, 11:59 PM</td>
+            <td><a href="https://purs3lab.github.io/ee469/assignments/vscodedebugging" target="_blank" rel="noopener">Course handout</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">All three are released on the first day of class. Two of the three deadlines fall on a
+      <strong>Tuesday</strong>, when this section does not meet &mdash; deadlines belong to the course, not to
+      our meeting pattern.</p>
+
+    <h3>Getting onto <code>eceprog</code></h3>
+    <p><code>eceprog.ecn.purdue.edu</code> is a round-robin alias that routes you to one of several hosts. Check
+      which one you landed on with <code>hostname</code>, then <strong>ssh directly to that numbered host</strong>
+      &mdash; <code>eceprog1</code>, <code>eceprog2</code>, <code>eceprog3</code> &mdash; for the rest of your
+      session. If a second terminal lands on a different server, your debugger will not find the kernel the
+      first one is running.</p>
+
+    <h3>Checking the toolchain</h3>
+    <p>You need a toolchain that produces <strong>32-bit x86 ELF</strong>. Two checks settle it:</p>
+    <ul>
+      <li><code>objdump -i</code> must list <code>elf32-i386</code>.</li>
+      <li><code>gcc -m32 -print-libgcc-file-name</code> must succeed.</li>
+    </ul>
+    <p class="small">If either fails on your own machine, the usual fixes are <code>binutils</code>,
+      <code>build-essential gdb</code> and <code>gcc-multilib</code>. Ubuntu 22.04 is strongly suggested; a VM
+      is fine.</p>
+
+    <h3>QEMU</h3>
+    <p>The toolchain is preinstalled on <code>eceprog</code>, but <strong>QEMU is not</strong> &mdash; you build it
+      yourself from the course's patched fork,
+      <a href="https://github.com/EE469/ee469-qemu" target="_blank" rel="noopener">EE469/ee469-qemu</a>, into
+      <code>~/qemu</code>, and put <code>~/qemu/i386-softmmu</code> on your <code>PATH</code>. The patches are not
+      optional: later labs depend on them.</p>
+  </section>
+
+  <nav class="lab-nav" aria-label="Lab navigation"><a href="../">All labs</a> <a href="../lab1/">Lab 1 &rarr;</a></nav>
+
+</main>
+
+<footer class="site-footer"><div class="footer-inner">
+  <div>
+    <p><strong>ECE 469 &mdash; Operating Systems Engineering</strong></p>
+    <p>Elmore Family School of Electrical and Computer Engineering</p>
+    <p>Purdue University &middot; Indianapolis, IN, USA</p>
+  </div>
+  <div>
+    <p>&copy; <span id="year">2027</span> Connor Glosner</p>
+    <p><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue ECE</a></p>
+  </div>
+</div></footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

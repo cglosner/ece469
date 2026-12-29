@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 1 - Booting a PC | ECE 469 - Spring 2027</title>
+<meta name="description" content="ECE 469 Lab 1: Booting a PC. Spring 2027 MWF section.">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <p class="eyebrow"><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue University &middot; Elmore Family School of ECE</a></p>
+    <h1 class="course-title"><a href="../../index.html">ECE 469 &mdash; Operating Systems Engineering</a></h1>
+    <p class="term">Spring 2027 &middot; MWF Section</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+  <a href="../../index.html">Home</a>
+  <a href="../../schedule/">Schedule</a>
+  <a href="../" class="active">Labs</a>
+  <a href="../../materials/">Reference Materials</a>
+  <span class="spacer"></span>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">&#9680;</button>
+</div></nav>
+
+<main>
+
+  <section>
+    <h2>Lab 1 &mdash; Booting a PC <span class="weight">2%</span></h2>
+    <p>Get familiar with x86 assembly, the QEMU emulator, and the PC boot process.</p>
+    <div class="table-wrap">
+      <table class="meta">
+        <tbody>
+          <tr><th scope="row">Released</th><td>Mon Jan 11</td></tr>
+          <tr><th scope="row">Due</th><td>Fri Jan 22, 11:59 PM</td></tr>
+          <tr><th scope="row">Weight</th><td>2%</td></tr>
+          <tr><th scope="row">Exercises</th><td>13 required exercises</td></tr>
+          <tr><th scope="row">Handout</th><td><a href="https://purs3lab.github.io/ee469/assignments/01_assignment" target="_blank" rel="noopener">Course handout</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p><strong>The handout lives on the course site, not here.</strong> Both sections run the same labs from
+        the same handout, so this page deliberately does not keep a second copy that could drift out of step
+        with it. What is below is this section's summary and specifics; the exercise text is canonical
+        upstream.</p>
+    </div>
+
+    <ul>
+      <li><strong>Part 1</strong> &mdash; the PC at power-on, the BIOS, and how to drive the emulator and GDB together.</li>
+      <li><strong>Part 2</strong> &mdash; the boot loader: the first 512 bytes, the switch from real mode to 32-bit
+        protected mode, and loading an ELF kernel off the disk.</li>
+      <li><strong>Part 3</strong> &mdash; the kernel: a minimal <code>printf</code>, the stack, and a kernel monitor
+        with a backtrace command.</li>
+    </ul>
+    <p class="small">This lab is small on purpose. Its real job is to make sure your toolchain works and that you can
+      read a stack frame in GDB &mdash; both of which you will need for every lab after it.</p>
+    <p class="small"><strong>You edit:</strong> <code>lib/printfmt.c</code>, <code>kern/kdebug.c</code>,
+      <code>kern/monitor.c</code>.</p>
+
+    <div class="callout">
+      <p><strong>Count the exercises carefully.</strong> There are <strong>thirteen</strong> required exercises, not
+        twelve. Twelve are numbered; the thirteenth is <em>Exercise: Colored Console</em>, which sits unnumbered
+        between Exercise&nbsp;8 and Exercise&nbsp;9. It is required and carries no extra credit &mdash; in the
+        previous term it was an optional challenge worth 1%, and it was converted into a required exercise for
+        Spring&nbsp;2027.</p>
+    </div>
+  </section>
+
+  <nav class="lab-nav" aria-label="Lab navigation"><a href="../lab0/">&larr; Lab 0</a> <a href="../">All labs</a> <a href="../lab2/">Lab 2 &rarr;</a></nav>
+
+</main>
+
+<footer class="site-footer"><div class="footer-inner">
+  <div>
+    <p><strong>ECE 469 &mdash; Operating Systems Engineering</strong></p>
+    <p>Elmore Family School of Electrical and Computer Engineering</p>
+    <p>Purdue University &middot; Indianapolis, IN, USA</p>
+  </div>
+  <div>
+    <p>&copy; <span id="year">2027</span> Connor Glosner</p>
+    <p><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue ECE</a></p>
+  </div>
+</div></footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>
