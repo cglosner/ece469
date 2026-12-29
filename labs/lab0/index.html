@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lab 0 - Setup | ECE 469 - Spring 2027</title>
-<meta name="description" content="ECE 469 Lab 0: Setup. Spring 2027 MWF section.">
+<meta name="description" content="Get the JOS tree, the 32-bit toolchain and QEMU building and running. ECE 469 Spring 2027, MWF section.">
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
 </head>
@@ -27,75 +27,175 @@
   <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">&#9680;</button>
 </div></nav>
 
+
 <main>
 
   <section>
     <h2>Lab 0 &mdash; Setup <span class="weight">ungraded</span></h2>
-    <p>Three short setup tasks, none of them worth marks and all of them capable of costing you a week if you skip them. They are the reason Lab&nbsp;1 is survivable.</p>
+    <p>Get the JOS tree, the 32-bit toolchain and QEMU building and running.</p>
     <div class="table-wrap">
       <table class="meta">
         <tbody>
           <tr><th scope="row">Released</th><td>Mon Jan 11</td></tr>
-          <tr><th scope="row">Due</th><td>see the three deadlines below</td></tr>
+          <tr><th scope="row">Due</th><td>Tue Jan 12, 11:59 PM</td></tr>
           <tr><th scope="row">Weight</th><td>ungraded</td></tr>
-          <tr><th scope="row">Handout</th><td><a href="https://purs3lab.github.io/ee469/assignments/00_assignment" target="_blank" rel="noopener">Course handout</a></td></tr>
         </tbody>
       </table>
     </div>
+    <p class="src attrib">Adapted for this section from the shared ECE&nbsp;469 handout. The labs
+      originate with <a href="https://pdos.csail.mit.edu/6.828/2014/index.html" target="_blank" rel="noopener">MIT
+      6.828</a> and were edited by <a href="https://os2.unexploitable.systems/index.html" target="_blank" rel="noopener">OSU
+      CS&nbsp;444/544</a>. Deadlines are course-wide; if this page and the course site ever disagree, the course
+      site governs &mdash; tell me and I will fix it here.</p>
 
-    <div class="callout">
-      <p><strong>The handout lives on the course site, not here.</strong> Both sections run the same labs from
-        the same handout, so this page deliberately does not keep a second copy that could drift out of step
-        with it. What is below is this section's summary and specifics; the exercise text is canonical
-        upstream.</p>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Deliverable</th><th>Due</th><th>Handout</th></tr></thead>
-        <tbody>
-          <tr><td>Lab 0 &mdash; Setup <small>&mdash; toolchain, QEMU, <code>eceprog</code></small></td>
-            <td>Tue Jan 12, 11:59 PM</td>
-            <td><a href="https://purs3lab.github.io/ee469/assignments/00_assignment" target="_blank" rel="noopener">Course handout</a></td></tr>
-          <tr><td>Background self-check <small>&mdash; the C you are assumed to know</small></td>
-            <td>Wed Jan 13, 11:59 PM</td>
-            <td><a href="https://purs3lab.github.io/ee469/assignments/CheckYourC" target="_blank" rel="noopener">Course handout</a></td></tr>
-          <tr><td>VS Code debugging setup</td>
-            <td>Tue Jan 19, 11:59 PM</td>
-            <td><a href="https://purs3lab.github.io/ee469/assignments/vscodedebugging" target="_blank" rel="noopener">Course handout</a></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">All three are released on the first day of class. Two of the three deadlines fall on a
-      <strong>Tuesday</strong>, when this section does not meet &mdash; deadlines belong to the course, not to
-      our meeting pattern.</p>
-
-    <h3>Getting onto <code>eceprog</code></h3>
-    <p><code>eceprog.ecn.purdue.edu</code> is a round-robin alias that routes you to one of several hosts. Check
-      which one you landed on with <code>hostname</code>, then <strong>ssh directly to that numbered host</strong>
-      &mdash; <code>eceprog1</code>, <code>eceprog2</code>, <code>eceprog3</code> &mdash; for the rest of your
-      session. If a second terminal lands on a different server, your debugger will not find the kernel the
-      first one is running.</p>
-
-    <h3>Checking the toolchain</h3>
-    <p>You need a toolchain that produces <strong>32-bit x86 ELF</strong>. Two checks settle it:</p>
-    <ul>
-      <li><code>objdump -i</code> must list <code>elf32-i386</code>.</li>
-      <li><code>gcc -m32 -print-libgcc-file-name</code> must succeed.</li>
-    </ul>
-    <p class="small">If either fails on your own machine, the usual fixes are <code>binutils</code>,
-      <code>build-essential gdb</code> and <code>gcc-multilib</code>. Ubuntu 22.04 is strongly suggested; a VM
-      is fine.</p>
-
-    <h3>QEMU</h3>
-    <p>The toolchain is preinstalled on <code>eceprog</code>, but <strong>QEMU is not</strong> &mdash; you build it
-      yourself from the course's patched fork,
-      <a href="https://github.com/EE469/ee469-qemu" target="_blank" rel="noopener">EE469/ee469-qemu</a>, into
-      <code>~/qemu</code>, and put <code>~/qemu/i386-softmmu</code> on your <code>PATH</code>. The patches are not
-      optional: later labs depend on them.</p>
   </section>
 
-  <nav class="lab-nav" aria-label="Lab navigation"><a href="../">All labs</a> <a href="../lab1/">Lab 1 &rarr;</a></nav>
+  <section class="handout">
+    <p>You'll use two sets of tools in this class: an x86 emulator: <a href="#configuring-qemu">Qemu</a> for running your kernel; and a <a href="#compiler-tool-chain">Compiler toolchain</a>, including assembler, linker, C compiler, and debugger, for compiling and testing your kernel.</p>
+    <h3 id="using-eceprog">Using <code>eceprog</code></h3>
+    <p>When you access <code>eceprog</code> it routes you to one of the available eceprog servers. You can check the server you are connected to by looking at the prompt or running the following command:</p>
+    <pre><code>username@eceprog4:~$ hostname
+    eceprog4.ecn.purdue.edu // Focus on the number here `eceprogX` This is the server you are connected to 
+                            // Make sure you are on this server while running multiple terminals
+    username@eceprog4:~$</code></pre>
+    <p>It is highly suggested to directly ssh into this server throughout the session by running the following command:</p>
+    <pre><code>ssh eceprog1.ecn.purdue.edu // or eceprog2.ecn.purdue.edu or eceprog3.ecn.purdue.edu</code></pre>
+    <p>instead of just <code>eceprog.ecn.purdue.edu</code> as this will help you to avoid any issues related to you being auto assigned a different server everytime you ssh into eceprog. This will prevent you from being able to connect the debugger to the OS since you are now on two different machines.</p>
+    <p>All the required compiler toolchains are already present on <code>eceprog</code>. But **you need to compile QEMU yourself by following instructions <a href="#configuring-qemu">below</a> (skipping <code>sudo apt-get install</code> commands)**.</p>
+    <p>Provided that you followed the above instructions you can open a new tab in your terminal and ssh into <code>eceprogX</code> server whenever you need a new window to run commands in.</p>
+    <p>You can also use <code>tmux</code> for debugging which helps you split panes and manage multiple terminals in a single window, but you can always use multiple tabs in your terminal to achieve the same. You can skip the next section if you are not interested in using <code>tmux</code>.</p>
+    <h4 id="optional-using-tmux">[OPTIONAL] Using tmux</h4>
+    <p><code>tmux</code> allows multiple terminals to be opened on the single window. The benefit of using tmux is that it creates a persistent terminal, which means even if the connection is lost or the terminal closed, the session can be recovered.</p>
+    <p>Here are some helpful tmux commands:</p>
+    <p>Launching tmux</p>
+    <pre><code>$ tmux new -s &lt;session name&gt;</code></pre>
+    <p>Detaching from a session Ctrl+b d Checking for the existing tmux sessions</p>
+    <pre><code>$ tmux ls</code></pre>
+    <p>Attaching to a tmux session</p>
+    <pre><code>$ tmux a -t &lt;session name&gt;</code></pre>
+    <p>You may use this tmux <a href="https://tmuxcheatsheet.com/" target="_blank" rel="noopener">cheatsheet</a> and <a href="https://man7.org/linux/man-pages/man1/tmux.1.html" target="_blank" rel="noopener">man page</a> to get a better understanding.</p>
+    <blockquote>
+    <p><strong>Follow the below instructions only if you want to setup compiler toolchain on your own machine.</strong></p>
+    </blockquote>
+    <h3 id="compiler-tool-chain">Compiler Tool chain</h3>
+    <p>A "compiler toolchain" is the set of programs, including a C compiler, assemblers, and linkers, that turn code into executable binaries. You'll need a compiler toolchain that generates code for 32-bit Intel architectures ("x86" architectures) in the ELF binary format.</p>
+    <h4 id="test-your-compiler-toolchain">Test Your Compiler Toolchain</h4>
+    <p>Modern Linux and BSD UNIX distributions already provide a toolchain suitable for ECE 469. To test your distribution, try the following commands:</p>
+    <pre><code>% objdump -i</code></pre>
+    <p>If you don't have <code>objdump</code>, then install <code>binutils</code>:</p>
+    <pre><code>sudo apt-get install binutils</code></pre>
+    <p>The second line should say elf32-i386.</p>
+    <pre><code>% gcc -m32 -print-libgcc-file-name</code></pre>
+    <p>The command should print something like <code>/usr/lib/gcc/i486-linux-gnu/version/libgcc.a</code> or <code>/usr/lib/gcc/x86_64-linux-gnu/version/32/libgcc.a</code></p>
+    <p>If both these commands succeed, you're all set, and don't need to compile your own toolchain.</p>
+    <p>If the gcc command fails, you may need to install a development environment. On Ubuntu Linux, try this:</p>
+    <pre><code>% sudo apt-get install -y build-essential gdb</code></pre>
+    <p>On 64-bit machines (most likely it is), you may need to install a 32-bit support library. The symptom is that linking fails with error messages like <code>"__udivdi3 not found"</code> and <code>"__muldi3 not found"</code>. On Ubuntu Linux, try this to fix the problem:</p>
+    <pre><code>% sudo apt-get install gcc-multilib</code></pre>
+    <h4 id="for-macos">For MacOS</h4>
+    <p><strong>Note: We strongly suggest using a Ubuntu 22.04 machine. If you don't have one, you could use a virtual machine.</strong></p>
+    <p>Begin by installing developer tools:</p>
+    <pre><code>xcode-select --install</code></pre>
+    <h3 id="configuring-qemu">Configuring Qemu</h3>
+    <h4 id="install-dependencies">Install dependencies:</h4>
+    <p>On Ubuntu:</p>
+    <pre><code>sudo apt-get install libfdt-dev libsdl1.2-dev libtool-bin libglib2.0-dev libz-dev libpixman-1-dev python2 git</code></pre>
+    <p>On MacOS:</p>
+    <pre><code>brew install $(brew deps qemu)</code></pre>
+    <p>Clone QEMU:</p>
+    <pre><code>git clone https://github.com/EE469/ee469-qemu.git ~/qemu</code></pre>
+    <h4 id="running-configure">Running Configure:</h4>
+    <pre><code>cd ~/qemu</code></pre>
+    <p>On Ubuntu:</p>
+    <pre><code>./configure --disable-kvm --disable-werror --target-list="i386-softmmu x86_64-softmmu" --python=python2</code></pre>
+    <p>On MacOSX:</p>
+    <pre><code>./configure --disable-kvm --disable-werror --disable-sdl --target-list="i386-softmmu x86_64-softmmu"</code></pre>
+    <h4 id="compiling">Compiling:</h4>
+    <pre><code>make</code></pre>
+    <h4 id="changing-your-path">Changing your path</h4>
+    <p>Update your path and add <code>~/qemu/i386-softmmu</code>.</p>
+    <p>Open your <code>~/.bashrc</code> file and add the following line at the end of it.</p>
+    <pre><code>PATH=~/qemu/i386-softmmu:$PATH</code></pre>
+    <h3 id="gdb">GDB</h3>
+    <p>See the <a href="http://sourceware.org/gdb/current/onlinedocs/gdb/" target="_blank" rel="noopener">GDB manual</a> for a full guide to GDB commands. Here are some particularly useful commands for CS 444/544, some of which don't typically come up outside of OS development.</p>
+    <p><strong>Ctrl-c</strong></p>
+    <p>Halt the machine and break in to GDB at the current instruction. If QEMU has multiple virtual CPUs, this halts all of them.</p>
+    <p>**<code>c (or continue)</code>**</p>
+    <p>Continue execution until the next breakpoint or <code>Ctrl-c</code>.</p>
+    <p>**<code>si (or stepi)</code>**</p>
+    <p>Execute one machine instruction.</p>
+    <p>**<code>b function or b file:line (or breakpoint)</code>**</p>
+    <p>Set a breakpoint at the given function or line.</p>
+    <p>**<code>b addr (or breakpoint)</code>**</p>
+    <p>Set a breakpoint at the EIP <em>addr</em>.</p>
+    <p>**<code>set print pretty</code>**</p>
+    <p>Enable pretty-printing of arrays and structs.</p>
+    <p>**<code>info registers</code>**</p>
+    <p>Print the general purpose registers, <code>eip</code>, <code>eflags</code>, and the segment selectors. For a much more thorough dump of the machine register state, see QEMU's own <code>info   registers</code> command.</p>
+    <p>**<code>x N addr</code>**</p>
+    <p>Display a hex dump of <em>N</em> words starting at virtual address <em>addr</em>. If <em>N</em> is omitted, it defaults to 1. <em>addr</em> can be any expression.</p>
+    <p>**<code>x N i addr</code>**</p>
+    <p>Display the <em>N</em> assembly instructions starting at <em>addr</em>. Using<code>$eip</code> as <em>addr</em> will display the instructions at the current instruction pointer.</p>
+    <p>**<code>symbol-file file</code>**</p>
+    <p><strong>(Lab 3+)</strong> Switch to symbol file <em>file</em>. When GDB attaches to QEMU, it has no notion of the process boundaries within the virtual machine, so we have to tell it which symbols to use. By default, we configure GDB to use the kernel symbol file, <code>obj/kern/kernel</code>. If the machine is running user code, say <code>hello.c</code>, you can switch to the hello symbol file using <code>symbol-file obj/user/hello</code>.</p>
+    <blockquote>
+    <p>QEMU represents each virtual CPU as a thread in GDB, so you can use all of GDB's thread-related commands to view or manipulate QEMU's virtual CPUs.</p>
+    </blockquote>
+    <p>**<code>thread n</code>**</p>
+    <p>GDB focuses on one thread (i.e., CPU) at a time. This command switches that focus to thread <em>n</em>, numbered from zero.</p>
+    <p>**<code>info threads</code>**</p>
+    <p>List all threads (i.e., CPUs), including their state (active or halted) and what function they're in.</p>
+    <h3 id="qemu">QEMU</h3>
+    <p>QEMU includes a built-in monitor that can inspect and modify the machine state in useful ways. To enter the monitor, press Ctrl-a c in the terminal running QEMU. Press Ctrl-a c again to switch back to the serial console.</p>
+    <p>For a complete reference to the monitor commands, see the <a href="http://wiki.qemu.org/download/qemu-doc.html#pcsys_005fmonitor" target="_blank" rel="noopener">QEMU manual</a>. Here are some particularly useful commands:</p>
+    <p>**<code>xp N x paddr</code>**</p>
+    <p>Display a hex dump of <em>N</em> words starting at <em>physical</em> address <em>paddr</em>. If <em>N</em> is omitted, it defaults to 1. This is the physical memory analogue of GDB's <code>x</code> command.</p>
+    <p>**<code>info registers</code>**</p>
+    <p>Display a full dump of the machine's internal register state. In particular, this includes the machine's <em>hidden</em> segment state for the segment selectors and the local, global, and interrupt descriptor tables, plus the task register. This hidden state is the information the virtual CPU read from the GDT/LDT when the segment selector was loaded. Here's the CS when running in the JOS kernel in lab 1 and the meaning of each field:</p>
+    <pre><code>
+            CS =0008 10000000 ffffffff 10cf9a00 DPL=0 CS32 [-R-]
+
+        ``CS =0008``
+            The visible part of the code selector. We're using segment 0x8.
+            This also tells us we're referring to the global descriptor
+            table (0x8&amp;4=0), and our CPL (current privilege level) is
+            0x8&amp;3=0.
+        ``10000000``
+            The base of this segment. Linear address = logical address +
+            0x10000000.
+        ``ffffffff``
+            The limit of this segment. Linear addresses above 0xffffffff
+            will result in segment violation exceptions.
+        ``10cf9a00``
+            The raw flags of this segment, which QEMU helpfully decodes for
+            us in the next few fields.
+        ``DPL=0``
+            The privilege level of this segment. Only code running with
+            privilege level 0 can load this segment.
+        ``CS32``
+            This is a 32-bit code segment. Other values include ``DS`` for
+            data segments (not to be confused with the DS register), and
+            ``LDT`` for local descriptor tables.
+        ``[-R-]``
+            This segment is read-only.</code></pre>
+    <p>**<code>info mem</code>**</p>
+    <p><strong>(Lab 2+)</strong> Display mapped virtual memory and permissions. For example,</p>
+    <pre><code>  ef7c0000-ef800000 00040000 urw
+      efbf8000-efc00000 00008000 -rw</code></pre>
+    <p>tells us that the 0x00040000 bytes of memory from 0xef7c0000 to 0xef800000 are mapped read/write and user-accessible, while the memory from 0xefbf8000 to 0xefc00000 is mapped read/write, but only kernel-accessible.</p>
+    <p>QEMU also takes some useful command line arguments, which can be passed into the JOS makefile using the <code>QEMUEXTRA &lt;#make-qemuextra&gt;</code>__ variable.</p>
+    <p>**<code>make QEMUEXTRA='-d int' ...</code>**</p>
+    <p>Log all interrupts, along with a full register dump, to <code>qemu.log</code>. You can ignore the first two log entries, "SMM: enter" and "SMM: after RMS", as these are generated before entering the boot loader. After this, log entries look like</p>
+    <pre><code>
+     4: v=30 e=0000 i=1 cpl=3 IP=001b:00800e2e pc=00800e2e SP=0023:eebfdf28 EAX=00000005
+     EAX=00000005 EBX=00001002 ECX=00200000 EDX=00000000
+     ESI=00000805 EDI=00200000 EBP=eebfdf60 ESP=eebfdf28
+            ...</code></pre>
+    <p>The first line describes the interrupt. The <code>4:</code> is just a log record counter. <code>v</code> gives the vector number in hex. <code>e</code> gives the error code. <code>i=1</code> indicates that this was produced by an <code>int</code> instruction (versus a hardware interrupt). The rest of the line should be self-explanatory. See <code>info registers</code> for a description of the register dump that follows.</p>
+    <p><strong>Note</strong>: If you're running a pre-0.15 version of QEMU, the log will be written to <code>/tmp</code> instead of the current directory.</p>
+  </section>
+
+  <nav class="lab-nav" aria-label="Lab navigation"><a href="../">All labs</a> <a href="../check-your-c/">C self-check &rarr;</a></nav>
 
 </main>
 

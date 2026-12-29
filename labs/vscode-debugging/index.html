@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VS Code Debugging Setup | ECE 469 - Spring 2027</title>
+<meta name="description" content="Attach a debugger to the kernel running under QEMU. ECE 469 Spring 2027, MWF section.">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <p class="eyebrow"><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue University &middot; Elmore Family School of ECE</a></p>
+    <h1 class="course-title"><a href="../../index.html">ECE 469 &mdash; Operating Systems Engineering</a></h1>
+    <p class="term">Spring 2027 &middot; MWF Section</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+  <a href="../../index.html">Home</a>
+  <a href="../../schedule/">Schedule</a>
+  <a href="../" class="active">Labs</a>
+  <a href="../../materials/">Reference Materials</a>
+  <span class="spacer"></span>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">&#9680;</button>
+</div></nav>
+
+
+<main>
+
+  <section>
+    <h2>VS Code Debugging Setup <span class="weight">ungraded</span></h2>
+    <p>Attach a debugger to the kernel running under QEMU.</p>
+    <div class="table-wrap">
+      <table class="meta">
+        <tbody>
+          <tr><th scope="row">Released</th><td>Mon Jan 11</td></tr>
+          <tr><th scope="row">Due</th><td>Tue Jan 19, 11:59 PM</td></tr>
+          <tr><th scope="row">Weight</th><td>ungraded</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src attrib">Adapted for this section from the shared ECE&nbsp;469 handout. The labs
+      originate with <a href="https://pdos.csail.mit.edu/6.828/2014/index.html" target="_blank" rel="noopener">MIT
+      6.828</a> and were edited by <a href="https://os2.unexploitable.systems/index.html" target="_blank" rel="noopener">OSU
+      CS&nbsp;444/544</a>. Deadlines are course-wide; if this page and the course site ever disagree, the course
+      site governs &mdash; tell me and I will fix it here.</p>
+
+  </section>
+
+  <section class="handout">
+    <h3 id="note-please-setup-jos-as-specified-in-assignment-1-before-you-follow-the-following-instructions-instructions-in-assignment-1-will-instruct-when-to-come-back-to-this-document">NOTE: Please setup JOS as specified in Assignment 1 before you follow the following instructions. Instructions in Assignment 1 will instruct when to come back to this document.</h3>
+    <h4 id="debugging-jos-with-vscode">Debugging JOS with VSCode</h4>
+    <ul>
+      <li>You need to install a few extensions in VSCode to be able to debug JOS. Just go to the extension search bar and type in <code>@recommended</code> and install all the extensions.</li>
+    </ul>
+    <p><img src="../assets/debugging/extensions.png" alt="alt text" loading="lazy"></p>
+    <ul>
+      <li>Open the project in VSCode by navigating to to the path where you cloned the <code>jos</code> directory after clicking on <code>File -&gt; Open Folder</code>.</li>
+    </ul>
+    <p><img src="../assets/debugging/howtoopenafolder.png" alt="opening a folder" loading="lazy"></p>
+    <p><img src="../assets/debugging/openingjos.png" alt="opening a folder" loading="lazy"></p>
+    <ul>
+      <li>You can toggle the terminal in vscode by pressing <strong>Ctrl + `</strong> (backtick/tilde). Now run <code>make qemu-nox-gdb</code> in the terminal to start QEMU with GDB support. The last few lines of the output should look like this. . You can also have a separate terminal window open to run the qemu commands.</li>
+    </ul>
+    <pre><code>sfx@voidbringer:~/jos$ make qemu-nox-gdb
+    &lt;TRUNCATED&gt;
+    sed "s/localhost:1234/localhost:26000/" &lt; .gdbinit.tmpl &gt; .gdbinit
+    ***
+    *** Now run 'gdb'.
+    ***
+    qemu-system-i386 -nographic -drive file=obj/kern/kernel.img,index=0,media=disk,format=raw -serial mon:stdio -gdb tcp::26000 -D qemu.log  -S</code></pre>
+    <ul>
+      <li>Open the <code>Run and Debug</code> tab and click on the green play icon to attach to the running QEMU instance.</li>
+    </ul>
+    <p><strong>Make sure you have "Attach to JOS kernel selected".</strong></p>
+    <ul>
+      <li>VSCode will now ask for the port. You have to pick the default port from the dropdown ideally you should only have a single option in the dropdown.</li>
+    </ul>
+    <p><img src="../assets/debugging/rundebug.png" alt="run debug" loading="lazy">.</p>
+    <ul>
+      <li>When you first attach to the kernel the debugger will not stop the kernel and the kernel will continue to run. You can pause the kernel by clicking on the pause button on the toolbar or by setting a breakpoint before the debug session starts running.</li>
+      <li>You can set breakpoints by clicking on the left side of the line number in the editor. A red dot should appear indicating that a breakpoint has been set as shown in the image below.</li>
+    </ul>
+    <p><img src="../assets/debugging/toolbar.png" alt="toolbar" loading="lazy"></p>
+    <p>You can use the toolbar on top of the vscode window to control the execution of the code. The following table explains the different buttons on the toolbar in the order they appear from left to right.</p>
+    <div class="table-wrap">
+    <table>
+    <thead><tr><th>Action</th><th>Explanation</th></tr></thead>
+    <tbody>
+    <tr><td>Continue / Pause</td><td><strong>F5</strong>: Continue: Resume normal program/script execution (up to the next breakpoint). Pause: Inspect code executing at the current line and debug line-by-line.</td></tr>
+    <tr><td>Step Over</td><td><strong>F10</strong>: Execute the next method as a single command without inspecting or following its component steps.</td></tr>
+    <tr><td>Step Into</td><td><strong>F11</strong>: Enter the next method to follow its execution line-by-line.</td></tr>
+    <tr><td>Step Out</td><td><strong>Shift+F11</strong>: When inside a method or subroutine, return to the earlier execution context by completing remaining lines of the current method as though it were a single command.</td></tr>
+    <tr><td>Restart</td><td><strong>Ctrl+Shift+F5</strong>: Terminate the current program execution and start debugging again using the current run configuration.</td></tr>
+    <tr><td>Stop</td><td><strong>Shift+F5</strong>: Terminate the current program.</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>Now you should be able to set breakpoints and debug the code.</li>
+    </ul>
+    <ul>
+      <li>The bottom left window titled <code>Breakpoints</code> will let you see all the breakpoints that you have set. You can enable or disable them by clicking on the checkbox next to the breakpoint.</li>
+    </ul>
+    <p><img src="../assets/debugging/debug.png" alt="alt text" loading="lazy"></p>
+    <p><strong>NOTE:</strong> Sometimes the debugger will not attach, in that case, you can try checking if any stray qemu processes are active. Kill those processes and try to attach to it again.</p>
+    <pre><code class="language-shell">ps aux | grep qemu # To find the PID of the qemu process
+    kill -9 &lt;PID&gt;</code></pre>
+    <h4 id="quality-of-life-improvements">Quality of Life Improvements</h4>
+    <p><strong>IMPORTANT DISCLAIMER: These steps are entirely optional quality-of-life improvements and not required for the core project. Please do not dedicate excessive time to this setup if you're focused on meeting project deadlines.</strong></p>
+    <h5 id="overview">Overview</h5>
+    <p>If you use Neovim/Clangd or VSCode/Clangd for development, This guide will help you set up advanced code intelligence features in your development environment, specifically:</p>
+    <ul>
+      <li>Code autocompletion</li>
+      <li>Go-to definition functionality</li>
+      <li>Real-time code diagnostics and error detection</li>
+      <li>Symbol navigation</li>
+      <li>Automated refactoring tools</li>
+    </ul>
+    <p><strong>Code Autocompletion:</strong> <img src="../assets/debugging/autocomplete.png" alt="Demonstration of code autocompletion features" loading="lazy"></p>
+    <p><strong>Go-to Definition Navigation:</strong> <img src="../assets/debugging/image.png" alt="Demonstration of go-to definition functionality" loading="lazy"></p>
+    <h4 id="1-install-the-clangd-extension">1. Install the Clangd Extension</h4>
+    <p>First, you'll need to install the clangd language server extension for your editor:</p>
+    <p><strong>For Visual Studio Code:</strong></p>
+    <ol>
+      <li>Open VS Code</li>
+      <li>Navigate to the Extensions marketplace</li>
+      <li>Search for "clangd"</li>
+      <li>Install the official clangd extension <img src="../assets/debugging/clangd.png" alt="Screenshot of clangd extension in VS Code" loading="lazy"></li>
+    </ol>
+    <h4 id="2-install-latest-cmake-version">2. Install Latest CMake Version</h4>
+    <p>You'll need an up-to-date version of CMake. Follow these detailed steps:</p>
+    <pre><code class="language-shell"># Download the CMake installer script
+    wget https://github.com/Kitware/CMake/releases/download/v3.31.3/cmake-3.31.3-linux-x86_64.sh
+
+    # Make the script executable (if needed)
+    chmod +x cmake-3.31.3-linux-x86_64.sh
+
+    # Run the installer
+    ./cmake-3.31.3-linux-x86_64.sh</code></pre>
+    <p><strong>Adding CMake to Your System PATH:</strong> You must ensure the CMake executable is accessible from anywhere in your system. Add this to your shell configuration file:</p>
+    <p>For Bash users (edit ~/.bashrc):</p>
+    <pre><code class="language-shell">export PATH=$PATH:/path/to/cmake/bin</code></pre>
+    <h4 id="3-install-bear-buildear">3. Install Bear (BuildEAR)</h4>
+    <p>Bear is a tool that generates compilation databases for clang-based tools. Here's the detailed installation process:</p>
+    <pre><code class="language-shell"># Clone the Bear repository
+    git clone https://www.github.com/rizsotto/Bear
+
+    # Navigate into the Bear directory
+    cd Bear
+
+    # Create and enter build directory
+    mkdir build
+    cd build
+
+    # Configure the build with CMake
+    cmake -DCMAKE_BUILD_TYPE=Release \
+          -DBUILD_SHARED_LIBS=OFF \
+          -DENABLE_UNIT_TESTS=OFF \
+          -DENABLE_FUNC_TESTS=OFF \
+          -DCMAKE_INSTALL_PREFIX=/path/to/install/location \
+          ..
+
+    # Build Bear using all available CPU cores
+    make -j$(nproc)
+
+    # Install Bear to the specified location
+    make install</code></pre>
+    <p><strong>Important:</strong> Replace <code>/path/to/install/location</code> with your preferred installation directory.</p>
+    <p><strong>Adding Bear to Your System PATH:</strong> Similar to CMake, add Bear's installation directory to your PATH:</p>
+    <pre><code class="language-shell">export PATH=$PATH:/path/to/install/location/bin</code></pre>
+    <h4 id="generating-the-compilation-database">Generating the Compilation Database</h4>
+    <p>After installing all prerequisites, you can generate the compilation database for your project:</p>
+    <pre><code class="language-shell"># Generate compile_commands.json while building the project
+    bear -- make qemu-nox</code></pre>
+    <p>The compile_commands.json file should be automatically detected by your development environment if configured correctly and you should have access to all the code intelligence features.</p>
+  </section>
+
+  <nav class="lab-nav" aria-label="Lab navigation"><a href="../check-your-c/">&larr; C self-check</a> <a href="../">All labs</a> <a href="../lab1/">Lab 1 &rarr;</a></nav>
+
+</main>
+
+<footer class="site-footer"><div class="footer-inner">
+  <div>
+    <p><strong>ECE 469 &mdash; Operating Systems Engineering</strong></p>
+    <p>Elmore Family School of Electrical and Computer Engineering</p>
+    <p>Purdue University &middot; Indianapolis, IN, USA</p>
+  </div>
+  <div>
+    <p>&copy; <span id="year">2027</span> Connor Glosner</p>
+    <p><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue ECE</a></p>
+  </div>
+</div></footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

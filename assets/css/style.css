@@ -425,6 +425,75 @@ tbody tr.subtotal-row td {
 }
 tbody tr.subtotal-row:hover td { background: var(--bg-alt); }
 
+/* -------------------------------------------------------------------
+   Lab handout pages
+   ------------------------------------------------------------------- */
+
+/* The exercises are the things a student has to DO, so they are the most
+   findable element on the page. Upstream marks them with inline blue text,
+   which neither matches this palette nor survives dark mode. */
+.exercise {
+  margin: 1.8rem 0;
+  padding: 1.1rem 1.25rem .3rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--gold-deep);
+  border-radius: var(--radius);
+}
+.exercise .ex-head {
+  margin: 0 0 .6rem;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.exercise blockquote {
+  margin: 0 0 .85rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.exercise blockquote > p:last-child { margin-bottom: 0; }
+:root[data-theme="dark"] .exercise .ex-head,
+:root:not([data-theme="light"]) .exercise .ex-head { color: var(--gold); }
+:root[data-theme="dark"] .exercise,
+:root:not([data-theme="light"]) .exercise { border-left-color: var(--gold); }
+
+/* A bare blockquote in handout prose - an aside, not an exercise. */
+.handout blockquote {
+  margin: 1.2rem 0;
+  padding: .1rem 0 .1rem 1.1rem;
+  border-left: 3px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* Screenshots and figures. Upstream serves some of these at 1920px wide. */
+.handout img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.3rem 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+/* Handouts are long; give the headings enough air to act as landmarks. */
+.handout h3 { margin-top: 2.4rem; }
+.handout h4 { margin-top: 1.9rem; }
+.handout .exercise h3 { margin-top: 0; }
+
+/* Provenance line under the fact table. */
+p.attrib {
+  margin: 1.1rem 0 0;
+  padding-top: .8rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: .82rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
 /* Per-lab fact table: a key/value block, not a data grid - the row headers carry
    the weight, so they get the label treatment and the cells stay quiet. */
 table.meta { font-size: .94rem; }

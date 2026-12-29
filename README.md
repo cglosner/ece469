@@ -205,12 +205,38 @@ previous term's shape. Flip `due_confirmed` in `tools/gensched.py` as each one l
 Exercise counts for labs 2–5 (5 / 10 / 15 / 10) are Spring 2026 figures and are labelled as such on each
 page. Lab 1's count already moved 12 → 13 between terms, so treat the rest as likely to shift.
 
-### Handouts are linked, not copied
+### Our own handout pages, generated from the shared sources
 
-Each lab page links the canonical handout on the course site rather than hosting a second copy. Lab 1's
-handout alone is 88 KB of exercise text derived from MIT 6.828 and OSU CS 444/544; forking it would mean
-students getting contradictory instructions the first time Machiry edits it. Our pages carry this section's
-summary, file lists and specifics, and send students upstream for the exercise text.
+The handouts are this section's own pages, not links out. They are **generated**, not pasted:
+
+```
+tools/upstream/*.md      verbatim upstream sources (see tools/upstream/REFRESH.md)
+tools/mdconv.py          CommonMark-subset converter, scoped to what these sources use
+tools/genlabpages.py     renders labs/lab0, check-your-c, vscode-debugging, lab1
+```
+
+Regenerate with `python3 tools/genlabpages.py` from the repo root. Refresh the sources first, and
+`git diff tools/upstream/` shows exactly what upstream changed — which is how drift stays visible
+instead of surfacing when a student says our Lab 1 and the course's disagree.
+
+The generator **fails rather than publishes** on: an upstream URL with no rewrite rule, a dead in-page
+anchor, a control byte left by the tokenizer, or an erratum that no longer applies.
+
+What it changes from upstream, deliberately:
+
+- **Exercises become semantic callouts.** Upstream marks them `<span style="color:blue">`, a hard-coded
+  blue that neither matches this palette nor survives dark mode. Ours are `.exercise` blocks with
+  deep-linkable ids (`#exercise-1` … and `#exercise-colored-console`). The generator **counts** them,
+  which is where the 13 figure comes from rather than from anyone reading the page.
+- **Figures are mirrored** to `labs/assets/`, so the pages do not hot-link another site's images.
+- **Three third-party PDFs are not mirrored** — they are other people's documents and the canonical
+  sources are better. See `tools/upstream/REFRESH.md`.
+- **Four dead reference links are repointed.** `delorie.com` and `philipstorr.id.au` no longer resolve
+  at all; `logix.cz` 404s. Repointed to a live canonical copy or a Wayback snapshot.
+- **One upstream typo is fixed** via a tracked errata entry, so the cached source stays byte-exact.
+
+Attribution to MIT 6.828 and OSU CS 444/544 is on every generated page, along with a line stating the
+course site governs if the two ever disagree.
 
 ### The midterm — a common exam, Tue Mar 9
 

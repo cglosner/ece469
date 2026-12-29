@@ -10,3 +10,7 @@
 *.7z
 *.rar
 _source/
+
+# Python bytecode from the tools/ generators
+__pycache__/
+*.pyc
