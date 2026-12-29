@@ -212,18 +212,39 @@ handout alone is 88 KB of exercise text derived from MIT 6.828 and OSU CS 444/54
 students getting contradictory instructions the first time Machiry edits it. Our pages carry this section's
 summary, file lists and specifics, and send students upstream for the exercise text.
 
-### ⚠️ The midterm date is NOT settled
+### The midterm — a common exam, Tue Mar 9
 
-This site says **Fri Mar 12**. Upstream says **Tue Mar 9, 2027 at 09:00**, added 2026-12-21.
+**Settled 2026-12-29 by the instructor of record:** the midterm is a **common exam across both sections**,
+on **Tuesday, March 9, 2027 at 9:00 AM**, matching the date the course site publishes.
 
-Mar 9 is a Tuesday and 9:00 AM is their TTh slot, so on its face that is their in-class exam and a MWF
-section would sit its own. But nothing published anywhere says whether the midterm is a **common exam across
-both sections** — and the two sections share one Piazza, one Brightspace and one grading scheme, which is
-exactly the setup where a common exam would be normal. Mar 12 was left in place rather than guessed at.
-**Ask before the schedule goes to students.** If it is common, Mar 12 is wrong and the midterm review on
-Mar 10 is wrong with it.
+Tuesday is not an MWF day, so this is not a class session for this section — which is why it is stated
+twice on the site, in the syllabus next to the make-up policy and again on the schedule, and why the
+schedule row says so explicitly.
 
-Upstream publishes **no final exam date** at all, despite the final being 22.5%.
+Moving it from the old Fri Mar 12 guess cascaded further than a date swap:
+
+| | Before | After |
+|---|---|---|
+| Midterm | Fri Mar 12, a class session | **Tue Mar 9, off-grid** |
+| Midterm review | Wed Mar 10 — *after* the exam | **Mon Mar 8**, the session immediately before it |
+| Fri Mar 12 | the exam | back to being a **lecture** |
+| Lecture sessions | 41 | **42** |
+| Midterm covers through | Lecture 15 | **Lecture 14 — Multithreading and Synchronization** |
+
+The 44-class-session total is unchanged, but its composition is not: it is now 42 lecture sessions plus two
+reviews, where it used to be 41 plus two reviews plus the exam.
+
+`tools/gensched.py` asserts both of the things that broke here, so neither can come back silently:
+
+```python
+assert MIDTERM.weekday() not in (0,2,4), 'midterm is on the MWF grid; simplify this'
+assert MIDREV < MIDTERM, 'the midterm review must come before the midterm'
+```
+
+**Still unknown: the exam room, and whether 9:00 AM is confirmed for both sections.** 9:00 AM is the other
+section's regular TTh slot, so it is possible that time is theirs rather than a genuinely common one. Nothing
+published states a room. Upstream publishes **no final exam date** at all, despite the final being 22.5%; the
+Registrar sets it within May 3–8.
 
 ### Institutional statements — now Purdue's official wording
 

@@ -38,7 +38,14 @@ while d<=date(2027,5,1):
     d+=timedelta(days=1)
 teach=[d for d,off in slots if not off]
 
-MIDREV=date(2027,3,10); MIDTERM=date(2027,3,12); FINREV=date(2027,4,30)
+# The midterm is a COMMON EXAM across both sections, on Tue Mar 9 2027 - confirmed by the
+# instructor of record, and matching the date the course site publishes. Tuesday is not an
+# MWF day, so the exam is NOT one of this section's teaching slots: it renders as an
+# off-grid row, and Fri Mar 12 (which used to hold the exam) goes back to being a lecture.
+# The review has to sit BEFORE the exam, so it is the last MWF session preceding it.
+MIDREV=date(2027,3,8); MIDTERM=date(2027,3,9); FINREV=date(2027,4,30)
+assert MIDTERM.weekday() not in (0,2,4), 'midterm is on the MWF grid; simplify this'
+assert MIDREV < MIDTERM, 'the midterm review must come before the midterm'
 reserved={MIDREV,MIDTERM,FINREV}
 lecture_slots=[d for d in teach if d not in reserved]
 N=len(lecture_slots)
@@ -167,15 +174,19 @@ UNITS=[('Intro','Part&nbsp;I &mdash; Getting Oriented'),
 
 def fmt(dt): return dt.strftime('%a %b %-d')
 
-rows_by_unit={u:[] for u,_ in UNITS}
-special=[]
+# date -> (kind, label). A dict rather than a list so that a special day which is NOT on
+# the MWF grid - the common midterm - can be added directly instead of being discovered by
+# scanning this section's slots.
+special={}
 for dt,off in slots:
     if off:
-        lbl='Martin Luther King Jr. Day &mdash; university closed' if dt==MLK else 'Spring break &mdash; no class'
-        special.append((dt,'break',lbl)); continue
-    if dt==MIDREV:  special.append((dt,'review','Midterm review')); continue
-    if dt==MIDTERM: special.append((dt,'exam','<strong>Midterm exam</strong>')); continue
-    if dt==FINREV:  special.append((dt,'review','Final exam review')); continue
+        special[dt]=('break','Martin Luther King Jr. Day &mdash; university closed'
+                     if dt==MLK else 'Spring break &mdash; no class')
+    elif dt==MIDREV:  special[dt]=('review','Midterm review')
+    elif dt==FINREV:  special[dt]=('review','Final exam review')
+
+special[MIDTERM]=('exam','<strong>Midterm exam</strong> <small>&mdash; common to both sections, '
+                         '9:00 AM; this section does not otherwise meet on a Tuesday</small>')
 
 # Unit date ranges must TILE the term with no gaps, or an event falling between two
 # units (a Tuesday deadline between a Friday and the following Monday, say) would be
@@ -199,11 +210,10 @@ for key, label, lo, hi, ps in ranges:
     cur = lo
     while cur <= hi:
         due = ' '.join(events.get(cur, [])) or '&mdash;'
-        sp = [x for x in special if x[0] == cur]
-        if sp:
-            dt, kind, lbl = sp[0]
+        if cur in special:
+            kind, lbl = special[cur]
             cls = ' class="break-row"' if kind == 'break' else (' class="exam-row"' if kind == 'exam' else '')
-            body.append('          <tr%s><td>%s</td><td>&mdash;</td><td colspan="2">%s</td><td>%s</td></tr>' % (cls, fmt(dt), lbl, due))
+            body.append('          <tr%s><td>%s</td><td>&mdash;</td><td colspan="2">%s</td><td>%s</td></tr>' % (cls, fmt(cur), lbl, due))
             row_dates.append(cur); rendered.add(cur)
         elif cur in bydate:
             p = bydate[cur]
@@ -239,6 +249,8 @@ for key, label, lo, hi, ps in ranges:
 
 _dropped = sorted(d for d in events if d not in rendered)
 assert not _dropped, 'event dates that produced no row: %s' % [str(d) for d in _dropped]
+_lost = sorted(d for d in special if d not in rendered)
+assert not _lost, 'special dates that produced no row: %s' % [str(d) for d in _lost]
 
 io.open('sched_rows.html','w',encoding='utf-8').write('\n'.join(out))
 _offgrid = sorted(d for d in events if d not in teach_set)
