@@ -84,25 +84,50 @@ assert k==N, (k,N)
 bydate={p['date']:p for p in plan}
 mid_cut=max(p['num'] for p in plan if p['date']<MIDTERM)
 
-# ---- labs & quizzes ----
-events={}
-def add(dt,txt):  events.setdefault(dt,[]).append(txt)
-add(date(2027,1,11),'<span class="pill">Lab 0 out</span>')
-add(date(2027,1,15),'<span class="pill due">Lab 0 due</span>')
-add(date(2027,1,13),'<span class="pill">Lab 1 out</span>')
-add(date(2027,1,22),'<span class="pill due">Lab 1 due</span>')
-add(date(2027,1,25),'<span class="pill">Lab 2 out</span>')
-add(date(2027,2,12),'<span class="pill due">Lab 2 due</span>')
-add(date(2027,2,15),'<span class="pill">Lab 3 out</span>')
-add(date(2027,3,5),'<span class="pill due">Lab 3 due</span>')
-add(date(2027,3,8),'<span class="pill">Lab 4 out</span>')
-add(date(2027,4,2),'<span class="pill due">Lab 4 due</span>')
-add(date(2027,4,5),'<span class="pill">Lab 5 out</span>')
-add(date(2027,4,30),'<span class="pill due">Lab 5 due</span>')
-for i,qd in enumerate([date(2027,1,22),date(2027,1,29),date(2027,2,5),date(2027,2,12),
-                       date(2027,2,19),date(2027,2,26),date(2027,3,5),date(2027,3,26),
-                       date(2027,4,2),date(2027,4,9)],1):
-    add(qd,'<span class="pill">Quiz %d</span>'%i)
+# ---- labs & quizzes -------------------------------------------------------
+# SOURCE OF TRUTH for every lab release and deadline shown on the schedule page.
+#
+# Lab deadlines are COURSE-WIDE, not per-section: both sections share one Piazza
+# and one Brightspace, so these come from the course's published dates and are NOT
+# derived from this section's MWF grid. A deadline therefore need not fall on a
+# Monday, Wednesday or Friday. One that does not still renders, as a deadline row -
+# see build_rows() below. Quizzes are given in class, so those MUST fall on a
+# teaching session; that is asserted.
+#
+# Edit these two tables. Do not hand-edit schedule/index.html.
+
+LAB_DATES = [
+    # (lab, out, due)
+    (0, date(2027, 1, 11), date(2027, 1, 15)),
+    (1, date(2027, 1, 13), date(2027, 1, 22)),
+    (2, date(2027, 1, 25), date(2027, 2, 12)),
+    (3, date(2027, 2, 15), date(2027, 3,  5)),
+    (4, date(2027, 3,  8), date(2027, 4,  2)),
+    (5, date(2027, 4,  5), date(2027, 4, 30)),
+]
+
+QUIZ_DATES = [
+    date(2027, 1, 22), date(2027, 1, 29), date(2027, 2,  5), date(2027, 2, 12),
+    date(2027, 2, 19), date(2027, 2, 26), date(2027, 3,  5), date(2027, 3, 26),
+    date(2027, 4,  2), date(2027, 4,  9),
+]
+
+events = {}
+def add(dt, txt): events.setdefault(dt, []).append(txt)
+
+for lab, out_d, due_d in LAB_DATES:
+    add(out_d, '<span class="pill">Lab %d out</span>' % lab)
+    add(due_d, '<span class="pill due">Lab %d due</span>' % lab)
+for i, qd in enumerate(QUIZ_DATES, 1):
+    add(qd, '<span class="pill">Quiz %d</span>' % i)
+
+teach_set = set(teach)
+_bad_quiz = [q for q in QUIZ_DATES if q not in teach_set]
+assert not _bad_quiz, 'quiz on a non-teaching day: %s' % [str(q) for q in _bad_quiz]
+
+TERM_START, TERM_END = slots[0][0], slots[-1][0]
+_outside = [d for d in events if not (TERM_START <= d <= TERM_END)]
+assert not _outside, 'event outside the term: %s' % [str(d) for d in _outside]
 
 UNITS=[('Intro','Part&nbsp;I &mdash; Getting Oriented'),
        ('Virt','Part&nbsp;II &mdash; Virtualization'),
@@ -122,45 +147,74 @@ for dt,off in slots:
     if dt==MIDTERM: special.append((dt,'exam','<strong>Midterm exam</strong>')); continue
     if dt==FINREV:  special.append((dt,'review','Final exam review')); continue
 
-out=[]
-for key,label in UNITS:
-    ps=[p for p in plan if p['unit']==key]
-    if not ps: continue
-    lo,hi=ps[0]['date'],ps[-1]['date']
-    if key==UNITS[-1][0]: hi=slots[-1][0]
+# Unit date ranges must TILE the term with no gaps, or an event falling between two
+# units (a Tuesday deadline between a Friday and the following Monday, say) would be
+# silently dropped. So each unit runs up to the day before the next one starts.
+unit_ps = [(key, label, [p for p in plan if p['unit'] == key]) for key, label in UNITS]
+unit_ps = [(k, l, ps) for k, l, ps in unit_ps if ps]
+ranges = []
+for i, (key, label, ps) in enumerate(unit_ps):
+    lo = TERM_START if i == 0 else ranges[-1][3] + timedelta(days=1)
+    hi = (unit_ps[i + 1][2][0]['date'] - timedelta(days=1)) if i + 1 < len(unit_ps) else TERM_END
+    ranges.append((key, label, lo, hi, ps))
+
+rendered = set()
+out = []
+for key, label, lo, hi, ps in ranges:
+    # Build the rows first, so the header's date span is taken from the rows that
+    # actually render rather than from the lecture list. Otherwise the header drifts
+    # whenever a unit's last row is a review, an exam or an off-grid deadline.
+    body = []
+    row_dates = []
+    cur = lo
+    while cur <= hi:
+        due = ' '.join(events.get(cur, [])) or '&mdash;'
+        sp = [x for x in special if x[0] == cur]
+        if sp:
+            dt, kind, lbl = sp[0]
+            cls = ' class="break-row"' if kind == 'break' else (' class="exam-row"' if kind == 'exam' else '')
+            body.append('          <tr%s><td>%s</td><td>&mdash;</td><td colspan="2">%s</td><td>%s</td></tr>' % (cls, fmt(dt), lbl, due))
+            row_dates.append(cur); rendered.add(cur)
+        elif cur in bydate:
+            p = bydate[cur]
+            cont = ' <span class="pill">cont.</span>' if p['part'] > 1 else ''
+            of = ' <small>(%d of %d)</small>' % (p['part'], p['of']) if p['of'] > 1 else ''
+            body.append('          <tr><td>%s</td><td class="num">%d</td><td>%s%s%s</td><td>%s</td><td>%s</td></tr>' % (
+                fmt(cur), p['num'], p['title'], of, cont, p['read'], due))
+            row_dates.append(cur); rendered.add(cur)
+        elif cur in events:
+            # A deadline on a day this section does not meet. Show it where it really
+            # falls rather than nudging it onto the nearest MWF slot.
+            body.append('          <tr class="deadline-row"><td>%s</td><td>&mdash;</td>'
+                        '<td colspan="2"><em>No class meeting &mdash; deadline only</em></td>'
+                        '<td>%s</td></tr>' % (fmt(cur), due))
+            row_dates.append(cur); rendered.add(cur)
+        cur += timedelta(days=1)
+
+    lec = ('Lecture %d' % ps[0]['num']) if ps[0]['num'] == ps[-1]['num'] else ('Lectures %d&ndash;%d' % (ps[0]['num'], ps[-1]['num']))
     out.append('  <section>')
-    out.append('    <h3>%s</h3>'%label)
-    lec = ('Lecture %d'%ps[0]['num']) if ps[0]['num']==ps[-1]['num'] else ('Lectures %d&ndash;%d'%(ps[0]['num'],ps[-1]['num']))
-    out.append('    <p class="small">%s &ndash; %s &middot; %d session%s &middot; %s</p>'%(
-        fmt(lo),fmt(hi),len(ps),'' if len(ps)==1 else 's',lec))
+    out.append('    <h3>%s</h3>' % label)
+    out.append('    <p class="small">%s &ndash; %s &middot; %d session%s &middot; %s</p>' % (
+        fmt(row_dates[0]), fmt(row_dates[-1]), len(ps), '' if len(ps) == 1 else 's', lec))
     out.append('    <div class="table-wrap">')
     out.append('      <table>')
     out.append('        <thead><tr><th>Date</th><th>Lecture</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead>')
     out.append('        <tbody>')
-    cur=lo
-    while cur<=hi:
-        sp=[s for s in special if s[0]==cur]
-        if sp:
-            dt,kind,lbl=sp[0]
-            cls=' class="break-row"' if kind=='break' else (' class="exam-row"' if kind=='exam' else '')
-            due=' '.join(events.get(dt,[])) or '&mdash;'
-            out.append('          <tr%s><td>%s</td><td>&mdash;</td><td colspan="2">%s</td><td>%s</td></tr>'%(cls,fmt(dt),lbl,due))
-        elif cur in bydate:
-            p=bydate[cur]
-            cont=' <span class="pill">cont.</span>' if p['part']>1 else ''
-            of=' <small>(%d of %d)</small>'%(p['part'],p['of']) if p['of']>1 else ''
-            due=' '.join(events.get(cur,[])) or '&mdash;'
-            out.append('          <tr><td>%s</td><td class="num">%d</td><td>%s%s%s</td><td>%s</td><td>%s</td></tr>'%(
-                fmt(cur),p['num'],p['title'],of,cont,p['read'],due))
-        cur+=timedelta(days=1)
+    out.extend(body)
     out.append('        </tbody>')
     out.append('      </table>')
     out.append('    </div>')
     out.append('  </section>')
     out.append('')
 
+_dropped = sorted(d for d in events if d not in rendered)
+assert not _dropped, 'event dates that produced no row: %s' % [str(d) for d in _dropped]
+
 io.open('sched_rows.html','w',encoding='utf-8').write('\n'.join(out))
+_offgrid = sorted(d for d in events if d not in teach_set)
 print('  lecture slots: %d   allocated: %d'%(N,sum(alloc)))
+print('  event dates: %d   rows emitted: %d   off-grid (deadline rows): %d'%(len(events),len(rendered),len(_offgrid)))
+for d in _offgrid: print('    off-grid %s  %s'%(d.strftime('%a %b %d'), ' '.join(events[d])))
 print('  midterm covers through Lecture %d'%mid_cut)
 for (num,title,ns,u,r),a in zip(LECTURES,alloc):
     print('   L%-2d %-38s %3d slides -> %d session%s'%(num,title[:38],ns,a,'' if a==1 else 's'))

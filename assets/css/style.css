@@ -425,6 +425,17 @@ tbody tr.subtotal-row td {
 }
 tbody tr.subtotal-row:hover td { background: var(--bg-alt); }
 
+/* Deadline-only rows: a due date that lands on a day this section does not meet.
+   Not a class meeting, so it must not read as one - no fill, muted text - but the
+   due pill still has to be findable, hence the gold left marker. */
+tbody tr.deadline-row td {
+  background: none;
+  color: var(--text-muted);
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--gold-deep) 45%, transparent);
+}
+tbody tr.deadline-row td:first-child { font-style: italic; }
+tbody tr.deadline-row:hover td { background: var(--bg-alt); }
+
 /* No-class rows recede. */
 tbody tr.break-row td {
   background: var(--bg-alt);
@@ -612,6 +623,9 @@ pre code { padding: 0; border: 0; background: none; font-size: 1em; }
   section, .table-wrap, .card, .person { break-inside: avoid; page-break-inside: avoid; }
   h2, h3 { break-after: avoid; page-break-after: avoid; }
   .card, .person, .table-wrap { box-shadow: none; }
+  tbody tr.deadline-row td { box-shadow: none; }
+  tbody tr.deadline-row td:first-child { border-left: 3px solid #000; }
+  tbody tr.exam-row td { box-shadow: none; border-top: 1.5px solid #000; border-bottom: 1.5px solid #000; }
 }
 
 /* -------------------------------------------------------------------
