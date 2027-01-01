@@ -12,26 +12,26 @@
 
 <header class="topbar">
   <div class="topbar-inner">
+    <p class="term"><strong>ECE 469</strong> Spring 2027 &middot; MWF Section</p>
+    <h1 class="course-title"><a href="index.html">Operating Systems Engineering</a></h1>
     <p class="eyebrow"><a href="https://engineering.purdue.edu/ECE" target="_blank" rel="noopener">Purdue University &middot; Elmore Family School of ECE</a></p>
-    <h1 class="course-title"><a href="index.html">ECE 469 &mdash; Operating Systems Engineering</a></h1>
-    <p class="term">Spring 2027 &middot; MWF Section</p>
   </div>
 </header>
 
 <nav class="nav" aria-label="Main"><div class="nav-inner">
-  <a href="index.html" class="active">Home</a>
+  <a href="index.html" class="active" aria-current="page">Home</a>
   <a href="schedule/">Schedule</a>
   <a href="labs/">Labs</a>
-  <a href="materials/">Reference Materials</a>
+  <a href="materials/"><span class="full-label">Reference</span>Materials</a>
   <span class="spacer"></span>
   <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">&#9680;</button>
 </div></nav>
 
-<main>
+<main class="syllabus">
 
   <nav class="jump" aria-label="Jump to section">
-    <p class="jump-label">On this page</p>
-    <ul>
+    <button class="jump-label" aria-controls="sections" aria-expanded="true" disabled>On this page</button>
+    <ul id="sections">
       <li><a href="#logistics">Logistics</a></li>
       <li><a href="#description">Course Description</a></li>
       <li><a href="#textbook">Textbook</a></li>
@@ -49,14 +49,15 @@
     </ul>
   </nav>
 
+  <div class="content">
   <section id="logistics">
     <h2>Logistics</h2>
     <div class="cards">
-      <div class="card">
+      <div class="card when">
         <p class="k">When</p>
-        <p class="v">MWF 2:30 &ndash; 3:20 PM<small>Monday, Wednesday, Friday</small></p>
+        <p class="v">2:30 &ndash; 3:20 PM<small>Monday, Wednesday, Friday</small></p>
       </div>
-      <div class="card">
+      <div class="card where">
         <p class="k">Where</p>
         <!-- Room and campus given by the instructor of record, 2026-12-28. NOTE for whoever maintains
              this page: "AMP" is not a code you will find in a Purdue classroom inventory. On Purdue's
@@ -72,11 +73,11 @@
              confirm it against the official room assignment before students rely on it. -->
         <p class="v">AMP&nbsp;011<small>Purdue University in Indianapolis</small></p>
       </div>
-      <div class="card">
+      <div class="card instructor">
         <p class="k">Instructor</p>
         <p class="v">Connor Glosner<small><a href="mailto:cglosne@purdue.edu">cglosne@purdue.edu</a></small></p>
       </div>
-      <div class="card">
+      <div class="card discussion">
         <p class="k">Discussion</p>
         <p class="v"><a href="https://piazza.com/purdue/spring2027/ece469" target="_blank" rel="noopener">Piazza</a><small>Shared by all ECE&nbsp;469 sections</small></p>
       </div>
@@ -440,6 +441,7 @@
       first week of labs.</p></div>
   </section>
 
+  </div>
 </main>
 
 <footer class="site-footer"><div class="footer-inner">

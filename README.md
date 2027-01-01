@@ -1,7 +1,7 @@
 # ECE 469 — Operating Systems Engineering (Spring 2027, MWF section)
 
 Static course site for the MWF 2:30–3:20 PM section of ECE 469, AMP 011, at Purdue University in Indianapolis.
-No build step, no dependencies, no framework — plain HTML + one CSS file + 30 lines of JS.
+No build step, no dependencies, no framework — plain HTML + one CSS file + a small JS file.
 
 **Live URL (once published):** https://cglosner.github.io/ece469/
 
@@ -12,9 +12,10 @@ index.html              Syllabus: logistics, description, grading, all policies
 schedule/index.html     Week-by-week lectures, readings, quizzes, exams, lab deadlines
 labs/index.html         The five JOS labs, environment, submission and collaboration rules
 materials/index.html    Textbook and reference links
-assets/css/style.css    All styling. Purdue palette, light + dark, one breakpoint at 600px
-assets/js/main.js       Dark-mode toggle (localStorage) and the footer year
-assets/img/favicon.svg
+assets/css/style.css    All styling. Purdue palette, light + dark, responsive layouts
+assets/js/main.js       Dark-mode toggle (localStorage), section navigation and the footer year
+assets/fonts/           Inter variable font (Latin) and its OFL license
+assets/img/             Favicon and processor illustration
 .nojekyll               Tells GitHub Pages to serve files as-is, no Jekyll processing
 ```
 
