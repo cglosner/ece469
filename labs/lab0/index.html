@@ -44,7 +44,7 @@
     </div>
     <p class="src attrib">Adapted for this section from the shared ECE&nbsp;469 handout. The labs
       originate with <a href="https://pdos.csail.mit.edu/6.828/2014/index.html" target="_blank" rel="noopener">MIT
-      6.828</a> and were edited by <a href="https://os2.unexploitable.systems/index.html" target="_blank" rel="noopener">OSU
+      6.828</a> and were edited by <a href="https://sibin.github.io/teaching/cs444-osu-operating-systems/spring_2022/lab.html" target="_blank" rel="noopener">OSU
       CS&nbsp;444/544</a>. Deadlines are course-wide; if this page and the course site ever disagree, the course
       site governs &mdash; tell me and I will fix it here.</p>
 
@@ -147,7 +147,7 @@
     <p>List all threads (i.e., CPUs), including their state (active or halted) and what function they're in.</p>
     <h3 id="qemu">QEMU</h3>
     <p>QEMU includes a built-in monitor that can inspect and modify the machine state in useful ways. To enter the monitor, press Ctrl-a c in the terminal running QEMU. Press Ctrl-a c again to switch back to the serial console.</p>
-    <p>For a complete reference to the monitor commands, see the <a href="http://wiki.qemu.org/download/qemu-doc.html#pcsys_005fmonitor" target="_blank" rel="noopener">QEMU manual</a>. Here are some particularly useful commands:</p>
+    <p>For a complete reference to the monitor commands, see the <a href="https://www.qemu.org/docs/master/system/monitor.html" target="_blank" rel="noopener">QEMU manual</a>. Here are some particularly useful commands:</p>
     <p>**<code>xp N x paddr</code>**</p>
     <p>Display a hex dump of <em>N</em> words starting at <em>physical</em> address <em>paddr</em>. If <em>N</em> is omitted, it defaults to 1. This is the physical memory analogue of GDB's <code>x</code> command.</p>
     <p>**<code>info registers</code>**</p>

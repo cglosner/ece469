@@ -26,7 +26,7 @@ Last fetched: **2026-12-29**, from branch `spring2027`
 ## Provenance
 
 The labs are based on [MIT 6.828](https://pdos.csail.mit.edu/6.828/2014/index.html) and were
-edited by [OSU CS 444/544](https://os2.unexploitable.systems/index.html) before being adapted for
+edited by [OSU CS 444/544](https://sibin.github.io/teaching/cs444-osu-operating-systems/spring_2022/lab.html) before being adapted for
 Purdue ECE 469. Both are credited on every page this generates.
 
 ## Not mirrored
@@ -45,14 +45,8 @@ unusable without them.
 
 ## Dead reference links, repointed
 
-Checked 2026-12-29. These are links in the handout prose, not ones we added:
-
-| Upstream link | Status | Rewritten to |
-|---|---|---|
-| `www.delorie.com/.../brennan_att_inline_djgpp.html` | **no DNS** | Wayback snapshot |
-| `philipstorr.id.au/pcbook/` (and `/book2/book2.htm`) | **no DNS** | Wayback snapshot |
-| `www.logix.cz/michal/doc/i386/` | resolves, **404** | <https://pdos.csail.mit.edu/6.828/2018/readings/i386/toc.htm> |
-
-Two more were unreachable from this machine but resolve in DNS and returned 200 earlier the
-same day, so they are treated as flaky rather than dead and are left alone:
-`www.cs.yale.edu/flint/cs421/papers/x86-asm/asm.html` and `os2.unexploitable.systems`.
+The `EXACT` mapping in `tools/genlabpages.py` redirects retired and unreliable
+references to working copies. Keep upstream Markdown unchanged. In particular,
+the SeaBIOS link pins the commit containing `boot_disk` so subsequent edits
+cannot shift the line number. Check the destination text as well as HTTP status
+when refreshing these links.

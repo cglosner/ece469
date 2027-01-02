@@ -44,7 +44,7 @@
     </div>
     <p class="src attrib">Adapted for this section from the shared ECE&nbsp;469 handout. The labs
       originate with <a href="https://pdos.csail.mit.edu/6.828/2014/index.html" target="_blank" rel="noopener">MIT
-      6.828</a> and were edited by <a href="https://os2.unexploitable.systems/index.html" target="_blank" rel="noopener">OSU
+      6.828</a> and were edited by <a href="https://sibin.github.io/teaching/cs444-osu-operating-systems/spring_2022/lab.html" target="_blank" rel="noopener">OSU
       CS&nbsp;444/544</a>. Deadlines are course-wide; if this page and the course site ever disagree, the course
       site governs &mdash; tell me and I will fix it here.</p>
 
@@ -56,14 +56,14 @@
     <ul>
       <li>You need to install a few extensions in VSCode to be able to debug JOS. Just go to the extension search bar and type in <code>@recommended</code> and install all the extensions.</li>
     </ul>
-    <p><img src="../assets/debugging/extensions.png" alt="alt text" loading="lazy"></p>
+    <p><img src="../assets/debugging/extensions.png" alt="Recommended VS Code extensions" loading="lazy"></p>
     <ul>
-      <li>Open the project in VSCode by navigating to to the path where you cloned the <code>jos</code> directory after clicking on <code>File -&gt; Open Folder</code>.</li>
+      <li>Open the project in VSCode by navigating to the path where you cloned the <code>jos</code> directory after clicking on <code>File -&gt; Open Folder</code>.</li>
     </ul>
     <p><img src="../assets/debugging/howtoopenafolder.png" alt="opening a folder" loading="lazy"></p>
     <p><img src="../assets/debugging/openingjos.png" alt="opening a folder" loading="lazy"></p>
     <ul>
-      <li>You can toggle the terminal in vscode by pressing <strong>Ctrl + `</strong> (backtick/tilde). Now run <code>make qemu-nox-gdb</code> in the terminal to start QEMU with GDB support. The last few lines of the output should look like this. . You can also have a separate terminal window open to run the qemu commands.</li>
+      <li>You can toggle the terminal in vscode by pressing <strong>Ctrl + `</strong> (backtick/tilde). Now run <code>make qemu-nox-gdb</code> in the terminal to start QEMU with GDB support. The last few lines of the output should look like this. You can also have a separate terminal window open to run the qemu commands.</li>
     </ul>
     <pre><code>sfx@voidbringer:~/jos$ make qemu-nox-gdb
     &lt;TRUNCATED&gt;
@@ -79,7 +79,7 @@
     <ul>
       <li>VSCode will now ask for the port. You have to pick the default port from the dropdown ideally you should only have a single option in the dropdown.</li>
     </ul>
-    <p><img src="../assets/debugging/rundebug.png" alt="run debug" loading="lazy">.</p>
+    <p><img src="../assets/debugging/rundebug.png" alt="run debug" loading="lazy"></p>
     <ul>
       <li>When you first attach to the kernel the debugger will not stop the kernel and the kernel will continue to run. You can pause the kernel by clicking on the pause button on the toolbar or by setting a breakpoint before the debug session starts running.</li>
       <li>You can set breakpoints by clicking on the left side of the line number in the editor. A red dot should appear indicating that a breakpoint has been set as shown in the image below.</li>
@@ -105,7 +105,7 @@
     <ul>
       <li>The bottom left window titled <code>Breakpoints</code> will let you see all the breakpoints that you have set. You can enable or disable them by clicking on the checkbox next to the breakpoint.</li>
     </ul>
-    <p><img src="../assets/debugging/debug.png" alt="alt text" loading="lazy"></p>
+    <p><img src="../assets/debugging/debug.png" alt="VS Code debugger and Breakpoints panel" loading="lazy"></p>
     <p><strong>NOTE:</strong> Sometimes the debugger will not attach, in that case, you can try checking if any stray qemu processes are active. Kill those processes and try to attach to it again.</p>
     <pre><code class="language-shell">ps aux | grep qemu # To find the PID of the qemu process
     kill -9 &lt;PID&gt;</code></pre>

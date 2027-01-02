@@ -51,18 +51,23 @@ EXACT = {
     '/ee469/static_files/read/pcasm-book.pdf': 'https://pacman128.github.io/pcasm/',
     '/ee469/static_files/read/pointers.pdf': 'https://pdos.csail.mit.edu/6.828/2018/readings/pointers.pdf',
 
-    # Reference links that have died since the handout was written. Checked 2026-12-29:
-    # delorie.com and philipstorr.id.au no longer resolve at all (no DNS), and logix.cz
-    # resolves but 404s. Students should not be sent to dead pages, so these point at a
-    # live canonical copy or a Wayback snapshot.
+    # Redirect stale references without modifying the upstream handouts.
+    'http://wiki.qemu.org/download/qemu-doc.html#pcsys_005fmonitor':
+        'https://www.qemu.org/docs/master/system/monitor.html',
+    'https://www.cs.yale.edu/flint/cs421/papers/x86-asm/asm.html':
+        'https://sourceware.org/binutils/docs/as/i386_002dVariations.html',
+    'https://www.amd.com/system/files/TechDocs/24592.pdf':
+        'https://kib.kiev.ua/x86docs/AMD/AMD64/24592_APM_v1-r3.25.pdf',
+    'https://github.com/coreboot/seabios/blob/master/src/boot.c#L628':
+        'https://github.com/coreboot/seabios/blob/28aa46349b97ef0ebf742ae4fb9f9fad03578670/src/boot.c#L882',
     'http://www.logix.cz/michal/doc/i386/':
         'https://pdos.csail.mit.edu/6.828/2018/readings/i386/toc.htm',
     'http://www.delorie.com/djgpp/doc/brennan/brennan_att_inline_djgpp.html':
-        'https://web.archive.org/web/2020/http://www.delorie.com/djgpp/doc/brennan/brennan_att_inline_djgpp.html',
+        'https://www.delorie.com/djgpp/doc/brennan/brennan_att_inline_djgpp.html',
     'http://philipstorr.id.au/pcbook/':
-        'https://web.archive.org/web/2018/http://philipstorr.id.au/pcbook/',
+        'https://www.infania.net/misc/PSBOOK/',
     'http://philipstorr.id.au/pcbook/book2/book2.htm':
-        'https://web.archive.org/web/2018/http://philipstorr.id.au/pcbook/book2/book2.htm',
+        'https://www.infania.net/misc/PSBOOK/book2/ioports.htm',
 }
 PREFIX = [
     ('/ee469/static_files/fig/', '../assets/fig/'),
@@ -75,8 +80,19 @@ PREFIX = [
 # correctly without hiding drift. Each entry MUST still apply - if upstream fixes one, this
 # raises and the entry should be deleted.
 ERRATA = {
+    'vscodedebugging.md': [
+        ('navigating to to the path', 'navigating to the path'),
+        ('  . You can also', '  You can also'),
+        ('rundebug.png).', 'rundebug.png)'),
+        ('![alt text](/ee469/_images/debugging/extensions.png)',
+         '![Recommended VS Code extensions](/ee469/_images/debugging/extensions.png)'),
+        ('![alt text](/ee469/_images/debugging/debug.png)',
+         '![VS Code debugger and Breakpoints panel](/ee469/_images/debugging/debug.png)'),
+    ],
     # Unbalanced backtick: one to open, two to close, so the span never closes properly.
     '01_assignment.md': [
+        ('set of manuals is [available from AMD]', 'reference is [AMD64 Architecture Programmer’s Manual, Volume 1 (archived PDF)]'),
+        ('[at&t_asm]', '[GNU assembler: AT&T syntax]'),
         ('the address of the `test_backtrace`` function in',
          'the address of the ``test_backtrace`` function in'),
     ],
@@ -163,7 +179,7 @@ def chrome(tab, desc, prev_, next_, nav_label):
 
 ATTRIB = '''    <p class="src attrib">Adapted for this section from the shared ECE&nbsp;469 handout. The labs
       originate with <a href="https://pdos.csail.mit.edu/6.828/2014/index.html" target="_blank" rel="noopener">MIT
-      6.828</a> and were edited by <a href="https://os2.unexploitable.systems/index.html" target="_blank" rel="noopener">OSU
+      6.828</a> and were edited by <a href="https://sibin.github.io/teaching/cs444-osu-operating-systems/spring_2022/lab.html" target="_blank" rel="noopener">OSU
       CS&nbsp;444/544</a>. Deadlines are course-wide; if this page and the course site ever disagree, the course
       site governs &mdash; tell me and I will fix it here.</p>
 '''

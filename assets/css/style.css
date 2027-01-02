@@ -868,8 +868,49 @@ blockquote.policy.pledge > p {
   blockquote.policy .src { border-top: 0; padding-top: .2rem; }
 }
 
+@media (max-width: 360px) {
+  .term { font-size: .75rem; }
+  .term strong { flex: none; font-size: .9rem; margin-right: .5rem; padding-right: .5rem; }
+  #objectives :is(td, th) { padding-inline: .4rem; overflow-wrap: anywhere; white-space: normal; }
+}
+
+/* Keep titles, deadlines and handouts together without sideways scrolling. */
+@media screen and (max-width: 700px) {
+  .lab-list :is(tbody, tfoot) tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: .9rem 1rem;
+    gap: .35rem .6rem;
+  }
+  .lab-list tr + tr { border-top: 1px solid var(--border); }
+  .lab-list tbody tr td {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    font-style: normal;
+  }
+  .lab-list tbody td:first-child { font-weight: 650; }
+  .lab-list tbody td:first-child::before { content: "Lab "; }
+  .lab-list .break-row:not(:first-child) td:first-child { font-size: 0; }
+  .lab-list .break-row:not(:first-child) td:first-child::before { content: "Setup"; font-size: .855rem; }
+  .lab-list tbody td:nth-child(2) { grid-area: 2 / 1 / auto / -1; }
+  .lab-list tbody td:nth-child(2) a { font-size: 1rem; font-weight: 620; }
+  .lab-list tbody td.num { grid-area: 1 / 2; text-align: right; color: var(--text-muted); }
+  .lab-list tbody td:nth-child(4) { grid-area: 3 / 1; }
+  .lab-list tbody td:nth-child(4)::before { content: "Due "; }
+  .lab-list tbody td:last-child { grid-area: 3 / 2; text-align: right; }
+  .lab-list tbody td:last-child a { display: inline-block; padding: .35rem 0; text-decoration: underline; }
+  .lab-list td:last-child .pill::before { content: "Handout "; }
+  .lab-list tfoot tr { background: var(--bg-alt); border-top: 2px solid var(--gold); }
+  .lab-list tfoot td { padding: 0; border: 0; }
+  .lab-list tfoot td:last-child { display: none; }
+}
+
 /* Keep each lecture and its deadlines together on small screens. */
 @media screen and (max-width: 700px) {
+  .lab-list thead,
   .schedule section + section thead {
     position: absolute;
     clip-path: inset(50%);
@@ -877,7 +918,7 @@ blockquote.policy.pledge > p {
     height: 1px;
     overflow: hidden;
   }
-  .schedule section + section tr {
+  .schedule section + section tbody tr {
     display: grid;
     grid-template-columns: 1fr auto;
     padding: .85rem 1rem;
